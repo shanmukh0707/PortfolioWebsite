@@ -1,0 +1,32 @@
+# gitleaks config: every default rule, plus two narrow allowlists.
+# Never allowlist a real credential. Remove it and rotate it instead (docs/SECRETS.md).
+title = "shan-portfolio"
+
+[extend]
+useDefault = true
+
+# Next.js writes per-build preview-mode and Server Actions keys into its own build output. .next/ is
+# gitignored and never committed, and `rm -rf .next && npm run build` rotates them. Only those key
+# lines in those files are skipped; everything else in .next/ (bundles, chunks) is still scanned,
+# so a secret that ends up baked into a bundle is still reported.
+[[allowlists]]
+description = "Next.js generated build keys"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = [
+  '''(?:^|/)\.next/(?:dev/)?cache/\.(?:previewinfo|rscinfo)$''',
+  '''(?:^|/)\.next/(?:dev/)?server/(?:preview-props|server-reference-manifest)\.(?:json|js)$''',
+  '''(?:^|/)\.next/(?:dev/)?prerender-manifest\.json$''',
+]
+regexTarget = "line"
+regexes = ['''previewModeSigningKey|previewModeEncryptionKey|encryptionKey|encryption\.key''']
+
+# docs/forge-fidelity/security-baseline.json maps protected file paths to their SHA-256 digests.
+# A digest isn't a credential; generic-api-key only trips on one when the path contains "auth".
+[[allowlists]]
+description = "SHA-256 digests in the security baseline"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''(?:^|/)docs/forge-fidelity/security-baseline\.json$''']
+regexTarget = "line"
+regexes = ['''^\+?\s*"[^"]+":\s*"[0-9a-f]{64}",?\s*$''']

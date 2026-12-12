@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>SpatialSurge · spatial panels</title>
+    <link rel="stylesheet" href="spatialsurge.css" />
+    <style>
+      body {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 24px;
+        padding: 24px;
+        width: 1600px;
+      }
+      /* Each capture includes an 8px margin so the outer glow isn't clipped. */
+      [data-panel] {
+        padding: 8px;
+      }
+      .orbwrap {
+        position: relative;
+        flex: none;
+      }
+      .orbwrap span {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+      }
+      .bubble {
+        border-radius: 16px;
+        padding: 10px 12px;
+        font-size: 13px;
+        line-height: 19px;
+      }
+      .step {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        border-radius: 18px;
+        padding: 12px;
+      }
+      .tick {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        flex: none;
+      }
+      .step-title {
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: 0.45px;
+      }
+      .wave {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        height: 34px;
+      }
+      .wave i {
+        display: block;
+        width: 4px;
+        border-radius: 2px;
+        background: var(--green);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 1. Virtual cadaver: the anatomy field, focused on the cecum and appendix. -->
+    <div data-panel>
+      <div class="panel" style="width: 560px; height: 520px">
+        <div class="head">
+          <div>
+            <p class="title">VIRTUAL CADAVER</p>
+            <p class="subtitle">LAPAROSCOPIC APPENDECTOMY · STEP 4 OF 7</p>
+          </div>
+          <span class="pill" style="background: rgba(196, 168, 130, 0.14); border: 1px solid rgba(196, 168, 130, 0.35); color: var(--amber)"><i style="background: var(--amber)"></i>FOCUS: CECUM</span>
+        </div>
+        <div class="divider"></div>
+        <svg viewBox="0 0 520 380" width="520" height="380" aria-hidden="true">
+          <defs>
+            <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#c4a882" stop-opacity="0.45" />
+              <stop offset="1" stop-color="#c4a882" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <!-- torso -->
+          <path d="M150 34 Q260 12 370 34 Q398 120 382 200 Q370 262 388 330 L384 362 L136 362 L132 330 Q150 262 138 200 Q122 120 150 34 Z" fill="rgba(170,184,200,0.05)" stroke="rgba(170,184,200,0.45)" stroke-width="1.5" />
+          <!-- ribs -->
+          <path d="M190 60 Q260 90 330 60 M184 85 Q260 118 336 85 M182 110 Q260 144 338 110" fill="none" stroke="rgba(170,184,200,0.18)" stroke-width="1.2" />
+          <!-- colon frame -->
+          <path d="M210 300 L210 175 Q210 160 225 160 L295 160 Q310 160 310 175 L310 290 Q310 318 285 318 L262 318" fill="none" stroke="rgba(170,184,200,0.55)" stroke-width="16" stroke-linecap="round" />
+          <!-- small bowel -->
+          <path d="M232 190 q14 12 28 0 t28 0 M232 214 q14 12 28 0 t28 0 M232 238 q14 12 28 0 t28 0 M232 262 q14 12 28 0 t28 0" fill="none" stroke="rgba(136,153,170,0.35)" stroke-width="5" stroke-linecap="round" />
+          <!-- cecum + appendix -->
+          <circle cx="210" cy="300" r="46" fill="url(#glow)" />
+          <ellipse cx="210" cy="304" rx="17" ry="15" fill="rgba(196,168,130,0.35)" stroke="#c4a882" stroke-width="2" />
+          <path d="M204 318 C198 336 188 344 176 350" fill="none" stroke="#cf6679" stroke-width="7" stroke-linecap="round" />
+          <!-- labels -->
+          <path d="M226 300 L380 280" stroke="rgba(232,236,240,0.5)" stroke-width="1" />
+          <text x="386" y="284" fill="#e8ecf0" font-family="Roboto Mono, Menlo, monospace" font-size="12" letter-spacing="1.1">CECUM</text>
+          <path d="M178 349 L90 334" stroke="rgba(232,236,240,0.5)" stroke-width="1" />
+          <text x="24" y="338" fill="#cf6679" font-family="Roboto Mono, Menlo, monospace" font-size="12" letter-spacing="1.1">APPENDIX</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 2. AI assistant: live coaching, the last exchange, the input. -->
+    <div data-panel>
+      <div class="panel" style="width: 500px; height: 560px">
+        <div class="head">
+          <div>
+            <p class="title">AI ASSISTANT</p>
+            <p class="subtitle">GEMINI · ELEVENLABS VOICE</p>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="section">
+          <div style="display: flex; gap: 14px; align-items: center">
+            <div class="orbwrap" style="width: 74px; height: 74px">
+              <span style="width: 74px; height: 74px; background: rgba(136, 153, 170, 0.2)"></span>
+              <span style="width: 54px; height: 54px; background: rgba(136, 153, 170, 0.45)"></span>
+              <span style="width: 34px; height: 34px; background: var(--green)"></span>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 8px">
+              <p class="label" style="color: var(--green)">LIVE PROCEDURAL COACHING</p>
+              <div class="wave">
+                <i style="height: 10px"></i><i style="height: 18px"></i><i style="height: 28px"></i><i style="height: 16px"></i><i style="height: 24px"></i><i style="height: 32px"></i><i style="height: 20px"></i><i style="height: 12px"></i><i style="height: 22px"></i><i style="height: 30px"></i><i style="height: 18px"></i><i style="height: 10px"></i><i style="height: 16px"></i><i style="height: 26px"></i><i style="height: 14px"></i><i style="height: 8px"></i><i style="height: 20px"></i><i style="height: 12px"></i>
+              </div>
+              <p class="body-m">Last heard: "What am I looking at?"</p>
+            </div>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px; flex: 1">
+          <div class="bubble" style="align-self: flex-end; background: rgba(170, 184, 200, 0.16); max-width: 70%">What am I looking at?</div>
+          <div class="bubble" style="background: rgba(26, 35, 50, 0.6); border: 1px solid rgba(170, 184, 200, 0.16); max-width: 86%">
+            <span class="label-s" style="color: var(--cyan)">[AI]</span>&nbsp; The cecum. Trace the cecal taeniae to their convergence — the base of the appendix.
+          </div>
+          <div class="bubble" style="align-self: flex-end; background: rgba(170, 184, 200, 0.16)">Next step</div>
+        </div>
+        <div style="border-radius: 18px; border: 1px solid rgba(85, 102, 119, 0.4); padding: 12px 14px; font-size: 13px; color: var(--muted)">
+          Speak or type a question about the appendix, cecum, or the current step...
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Surgical task list: where the trainee is, and what's critical. -->
+    <div data-panel>
+      <div class="panel" style="width: 500px; height: 640px">
+        <div class="head">
+          <div>
+            <p class="title">SURGICAL TASK LIST</p>
+            <p class="subtitle">LAPAROSCOPIC APPENDECTOMY · 7 STEPS</p>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <div class="step" style="padding: 8px 12px">
+            <span class="tick" style="background: rgba(136, 153, 170, 0.14)"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#8899aa" /><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#0a0e14" stroke-width="2.4" stroke-linecap="round" /></svg></span>
+            <div><p class="step-title" style="color: var(--muted)">1. Patient positioning</p><p class="label" style="color: var(--green); margin-top: 4px">Complete</p></div>
+          </div>
+          <div class="step" style="padding: 8px 12px">
+            <span class="tick" style="background: rgba(136, 153, 170, 0.14)"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#8899aa" /><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#0a0e14" stroke-width="2.4" stroke-linecap="round" /></svg></span>
+            <div><p class="step-title" style="color: var(--muted)">2. Pneumoperitoneum</p><p class="label" style="color: var(--green); margin-top: 4px">Complete</p></div>
+          </div>
+          <div class="step" style="padding: 8px 12px">
+            <span class="tick" style="background: rgba(136, 153, 170, 0.14)"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#8899aa" /><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#0a0e14" stroke-width="2.4" stroke-linecap="round" /></svg></span>
+            <div><p class="step-title" style="color: var(--muted)">3. Trocar placement</p><p class="label" style="color: var(--green); margin-top: 4px">Complete</p></div>
+          </div>
+          <div class="step" style="background: rgba(170, 184, 200, 0.12); border: 1px solid rgba(170, 184, 200, 0.36); flex-direction: column; gap: 10px">
+            <div style="display: flex; gap: 12px">
+              <span class="tick" style="background: rgba(170, 184, 200, 0.14)"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#aab8c8" stroke-width="2" /></svg></span>
+              <div style="display: flex; flex-direction: column; gap: 6px">
+                <p class="step-title">4. Identify the appendix</p>
+                <p class="body-m">Trace the cecal taeniae to their convergence — the base of the appendix.</p>
+                <p><span class="label" style="color: var(--cyan)">AUTO-UPDATING: In Progress</span>&nbsp;&nbsp;<span class="label-s" style="color: var(--amber)">FOCUS: CECUM</span></p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center; border-radius: 14px; background: rgba(196, 168, 130, 0.12); padding: 8px 10px">
+              <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 3L2 21h20L12 3z" fill="none" stroke="#c4a882" stroke-width="2" stroke-linejoin="round" /><path d="M12 10v5M12 18v.5" stroke="#c4a882" stroke-width="2" stroke-linecap="round" /></svg>
+              <p class="body-m" style="color: var(--amber)">Critical view: confirm the appendix base, do NOT divide structures until base is identified.</p>
+            </div>
+          </div>
+          <div class="step" style="padding: 8px 12px">
+            <span class="tick" style="background: rgba(85, 102, 119, 0.14)"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#6b7a8a" stroke-width="2" /></svg></span>
+            <div><p class="step-title">5. Mesoappendix division</p><p class="label" style="color: var(--muted); margin-top: 4px">Upcoming</p></div>
+          </div>
+          <div class="step" style="padding: 8px 12px">
+            <span class="tick" style="background: rgba(85, 102, 119, 0.14)"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#6b7a8a" stroke-width="2" /></svg></span>
+            <div><p class="step-title">6. Base ligation and division</p><p class="label" style="color: var(--muted); margin-top: 4px">Upcoming</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Voice status: the orb that shows what the headset is doing. -->
+    <div data-panel>
+      <div class="panel" style="width: 340px; height: 340px; align-items: center">
+        <div class="head" style="width: 100%">
+          <p class="title">Voice Status</p>
+          <span class="pill" style="background: rgba(196, 168, 130, 0.14); border: 1px solid rgba(196, 168, 130, 0.35); color: var(--amber)"><i style="background: var(--amber)"></i>LISTENING</span>
+        </div>
+        <div class="divider" style="width: 100%"></div>
+        <div class="orbwrap" style="width: 132px; height: 132px; margin-top: 4px">
+          <span style="width: 132px; height: 132px; background: rgba(196, 168, 130, 0.2)"></span>
+          <span style="width: 106px; height: 106px; background: rgba(196, 168, 130, 0.45)"></span>
+          <span style="width: 60px; height: 60px; background: var(--amber)"></span>
+        </div>
+        <p class="body-l" style="text-align: center">“next step”</p>
+      </div>
+    </div>
+  </body>
+</html>

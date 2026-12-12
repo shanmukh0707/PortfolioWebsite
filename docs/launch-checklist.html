@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0d">
+<title>Launch Checklist</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0d;
+    --card: #141416;
+    --raised: #1d1d1f;
+    --rule: #2c2c2e;
+    --ink: #f5f5f7;
+    --slate: #a1a1a6;
+    --steel: #86868b;
+    --link: #2997ff;
+    --blocker: #ff8a3d;
+    --important: #ffd60a;
+    --code: #0f0f12;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      color-scheme: light;
+      --page: #f5f5f0;
+      --card: #ffffff;
+      --raised: #ecebe5;
+      --rule: #dcdbd5;
+      --ink: #1d1d1f;
+      --slate: #515154;
+      --steel: #6e6e73;
+      --link: #0066cc;
+      --blocker: #b34700;
+      --important: #8a6d00;
+      --code: #f1f0ea;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: color-mix(in srgb, var(--link) 35%, transparent); }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 56px 16px 96px; }
+  .eyebrow, .mono { font-family: ui-monospace, "SF Mono", "IBM Plex Mono", Menlo, monospace; }
+  header { margin-bottom: 40px; }
+  .meta { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--steel); }
+  h1 { margin: 10px 0 8px; font-size: clamp(34px, 6vw, 52px); line-height: 1.05; letter-spacing: -0.025em; font-weight: 600; text-wrap: balance; }
+  .lede { margin: 0; max-width: 40rem; color: var(--slate); font-size: 17px; text-wrap: pretty; }
+  .progress { margin-top: 28px; padding: 18px 20px; border: 1px solid var(--rule); border-radius: 18px; background: var(--card); }
+  .progress-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; font-variant-numeric: tabular-nums; }
+  .progress-count { font-size: 15px; font-weight: 600; }
+  .progress-blockers { font-size: 14px; color: var(--blocker); }
+  .progress-blockers[data-zero] { color: var(--link); }
+  .bar { margin-top: 12px; height: 6px; border-radius: 9999px; background: var(--raised); overflow: hidden; }
+  .bar > span { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--link); transform-origin: left; transition: width 320ms cubic-bezier(0.23, 1, 0.32, 1); }
+
+  section { margin-top: 44px; scroll-margin-top: 24px; }
+  h2 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 6px; font-size: 22px; letter-spacing: -0.012em; font-weight: 600; }
+  h2 .count { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; font-weight: 400; color: var(--steel); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .section-note { margin: 0 0 14px; color: var(--slate); font-size: 15px; }
+  ol.items { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  ol.items > li { padding: 16px 0 16px; border-bottom: 1px solid var(--rule); }
+  .item { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 14px; align-items: start; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  .item input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+  .box { width: 22px; height: 22px; margin-top: 1px; border-radius: 7px; border: 1.5px solid var(--steel); display: grid; place-items: center; transition: background-color 160ms ease, border-color 160ms ease; }
+  .box svg { width: 14px; height: 14px; opacity: 0; transform: scale(0.6); transition: opacity 160ms ease, transform 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .item input:checked + .box { background: var(--link); border-color: var(--link); }
+  .item input:checked + .box svg { opacity: 1; transform: none; }
+  .item input:focus-visible + .box { outline: 2px solid var(--link); outline-offset: 3px; }
+  @media (hover: hover) and (pointer: fine) { .item:hover .box { border-color: var(--ink); } }
+  .title { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+  .item input:checked ~ .body .title { color: var(--steel); text-decoration: line-through; text-decoration-thickness: 1px; }
+  .tag { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 9999px; border: 1px solid currentColor; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; vertical-align: 2px; white-space: nowrap; }
+  .tag--blocker { color: var(--blocker); }
+  .tag--important { color: var(--important); }
+  .tag--recommended { color: var(--link); }
+  .tag--optional { color: var(--steel); }
+  .desc { display: block; margin-top: 5px; color: var(--slate); font-size: 15px; line-height: 1.55; text-wrap: pretty; }
+  .desc ol { margin: 8px 0 0; padding-left: 20px; }
+  .desc li { margin: 3px 0; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.88em; padding: 1px 5px; border-radius: 5px; background: var(--raised); color: var(--ink); }
+  .snippet { position: relative; margin: 10px 0 0 40px; }
+  pre { margin: 0; padding: 14px 16px; padding-right: 76px; border-radius: 12px; border: 1px solid var(--rule); background: var(--code); overflow-x: auto; font: 13px/1.6 ui-monospace, "SF Mono", Menlo, monospace; color: var(--ink); tab-size: 2; }
+  .copy { position: absolute; top: 8px; right: 8px; min-height: 28px; padding: 0 12px; border-radius: 9999px; border: 1px solid var(--rule); background: var(--card); color: var(--slate); font: 12px ui-monospace, "SF Mono", Menlo, monospace; cursor: pointer; touch-action: manipulation; transition: color 160ms ease, border-color 160ms ease; }
+  @media (hover: hover) and (pointer: fine) { .copy:hover { color: var(--ink); border-color: var(--steel); } }
+  .copy:focus-visible, .btn:focus-visible, a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  a { color: var(--link); text-underline-offset: 3px; }
+
+  .done-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .done-list li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--rule); color: var(--slate); font-size: 15px; }
+  .done-list svg { width: 16px; height: 16px; margin: 3px 0 0 3px; color: var(--link); }
+
+  footer { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 48px; }
+  .btn { min-height: 40px; padding: 0 18px; border-radius: 9999px; border: 1px solid var(--rule); background: transparent; color: var(--ink); font: 14px -apple-system, BlinkMacSystemFont, "SF Pro Text", Arial, sans-serif; cursor: pointer; touch-action: manipulation; transition: border-color 160ms ease, color 160ms ease; }
+  @media (hover: hover) and (pointer: fine) { .btn:hover { border-color: var(--steel); } }
+  .btn[data-armed] { color: var(--blocker); border-color: var(--blocker); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  @media (max-width: 560px) {
+    .wrap { padding-top: 36px; }
+    .snippet { margin-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bar > span, .box, .box svg { transition: none; }
+  }
+  @media print {
+    :root { --page: #fff; --card: #fff; --raised: #f1f1f1; --rule: #ccc; --ink: #000; --slate: #333; --steel: #555; --link: #0055aa; --blocker: #a33a00; --important: #7a5c00; --code: #f6f6f6; color-scheme: light; }
+    footer, .copy { display: none; }
+    .wrap { padding: 0; max-width: none; }
+    ol.items > li, .done-list li { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tick" viewBox="0 0 16 16"><path d="M3.5 8.4 6.6 11.4 12.5 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<div class="wrap">
+  <header>
+    <p class="meta">Shanmukh Chavvakula · portfolio · as of Oct&nbsp;25,&nbsp;2026</p>
+    <h1>Before you publish</h1>
+    <p class="lede">Everything left between this build and a live, hosted site, in order. Blockers first. Your checks are saved in this browser.</p>
+    <div class="progress" aria-live="polite">
+      <div class="progress-row">
+        <span class="progress-count" id="count">0 of 0 done</span>
+        <span class="progress-blockers" id="blockers">0 blockers left</span>
+      </div>
+      <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+    </div>
+  </header>
+
+  <section id="blockers-first" aria-labelledby="h-1">
+    <h2 id="h-1">Fix before going live <span class="count" data-count-for="s1"></span></h2>
+    <p class="section-note">Without these, sign-in or the deploy itself won’t work.</p>
+    <ol class="items" data-section="s1">
+      <li>
+        <label class="item"><input type="checkbox" id="login-nonce" data-priority="blocker"><span class="box"><svg><use href="#tick"/></svg></span>
+          <span class="body"><span class="title">Fix the /login CSP bug</span><span class="tag tag--blocker">Blocker</span>
+            <span class="desc"><code>/login</code> and <code>/login/mfa</code> are prerendered at build time, so their scripts get no CSP nonce and the browser blocks them (16 scripts on each page, re-checked Oct&nbsp;25). Sign-in still works as a plain form post, but nothing interactive runs on those pages. The fix is one line in <code>src/app/login/layout.tsx</code>. That’s a protected file, so it waits on you: say <em>“fix the login nonce”</em> and I’ll apply it and re-test.</span>
+          </span></label>
+        <div class="snippet"><pre id="c-nonce">export const dynamic = "force-dynamic";</pre><button type="button" class="copy" data-copy="c-nonce">Copy</button></div>
+      </li>
+      <li>
+        <label class="item"><input type="checkbox" id="admin-account" data-priority="blocker"><span class="box"><svg><use href="#tick"/></svg></span>
+          <span class="body"><span class="title">Create your admin account</span><span class="tag tag--blocker">Blocker</span>
+            <span class="desc">The live database has 0 users and 0 admins right now, so nobody can sign in to <code>/admin</code>.
+              <ol>
+                <li>Supabase → Authentication → Users → <strong>Add user</strong>. Use a strong, unique password from your password manager and tick “Auto confirm user”.</li>
+                <li>In the SQL editor, make that user an admin (below).</li>
+                <li>Sign in at <code>/login</code>, scan the QR code with your authenticator app, and enter the code.</li>
+              </ol>
+            </span>
+          </span></label>
+        <div class="snippet"><pre id="c-admin">insert into public.admins (user_id)
+select id from auth.users where email = 'YOUR_EMAIL_HERE';</pre><button type="button" class="copy" data-copy="c-admin">Copy</button></div>
+      </li>
+      <li>
+        <label class="item"><input type="checkbox" id="signups-off" data-priority="blocker"><span class="box"><svg><use href="#tick"/></svg></span>
+          <span class="body"><span class="title">Turn off public sign-ups</span><span class="tag tag--blocker">Blocker</span>
+            <span class="desc">Supabase → Authentication → Providers → Email: switch <strong>off</strong> “Allow new users to sign up” and keep “Confirm email” on. Then under Authentication → Multi-Factor, make sure TOTP is on. The admins table already blocks writes from anyone not on it, but nobody should be able to create an account in the first place.</span>
+          </span></label>
+      </li>
+      <li>
+        <label class="item"><input type="checkbox" id="git-github" data-priority="blocker"><span class="box"><svg><use href="#tick"/></svg></span>
+          <span class="body"><span class="title">Put the project in Git and on GitHub</span><span class="tag tag--blocker">Blocker</span>
+            <span class="desc">The folder isn’t a Git repository yet, and Vercel deploys from GitHub. <code>.gitignore</code> already leaves out every <code>.env*</code> file except <code>.env.example</code>, so your keys stay on your machine. Before the first commit, run <code>git status</code> and make sure <code>.env.local</code> isn’t listed. A private repo works fine.</span>
+          </span></label>
+        <div class="snippet"><pre id="c-git">cd ~/Downloads/Projects/Other/portfolio
+git init
+git add .
+git status            # .env.local must NOT be listed
+git commit -m "Initial commit"
+git branch -M main
+# create an empty repo on github.com first, then:
+git remote add origin git@github.com:YOUR_USERNAME/portfolio.git
+git push -u origin main</pre><button type="button" class="copy" data-copy="c-git">Copy</button></div>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="h-2">
+    <h2 id="h-2">Content &amp; identity <span class="count" data-count-for="s2"></span></h2>
+    <ol class="items" data-section="s2">
+      <li>
+        <label class="item"><input type="checkbox" id="profile-links" data-priority="recommended"><span class="box"><svg><use href="#tick"/></svg></span>
+          <span class="body"><span class="title">Add your GitHub and LinkedIn</span><span class="tag tag--recommended">Recommended</span>
+            <span class="desc">Both links are empty in the live database. Add them in <code>/admin</code> → Site settings (<code>github_url</code>, <code>linkedin_url</code>). Use your own GitHub: github.com/Flash0529 is Shamit’s.</span>
+          </span></label>
+      </li>
+      <li>
+        <label class="item"><input type="checkbox" id="favicon" data-priority="recommended"><span class="box"><svg><use href="#tick"/></svg></span>
+          <span class="body"><span class="title">Replace the favicon</span><span class="tag tag--recommended">Recommended</span>
+            <span class="desc"><code>src/app/favicon.ico</code> is still the default Next.js icon. Swap in your SC monogram, and add <code>icon.png</code> (512×512) and <code>apple-icon.png</code> (180×180) next to it. Next.js picks them up on its own.</span>
+          </span></label>
+      </li>
+      <li>
+        <label class="item"><input type="checkbox" id="og-image" data-priority="recommended"><span class="box"><svg><use href="#tick"/></svg></span>
+          <span class="body"><span class="title">Add a link-preview image</span><span class="tag tag--recommended">Recommended</span>
+            <span class="desc">The Open Graph metadata has no image, so links shared on LinkedIn, iMessage or Slack show up bare. Add <code>src/app/opengraph-image.png</code> (1200×630) and a copy named <code>twitter-image.png</code>.</span>
+          </span></label>
+      </li>
+      <li>
+        <label class="item"><input type="checkbox" id="resume-check" data-priority="recommended"><span class="box"><svg><use href="#tick"/></svg></span>
+          <span class="body"><span class="title">Check the public resume</span><span class="tag tag--recommended">Recommended</span>
+            <span class="desc">Open <code>public/resume.pdf</code> and confirm your phone number is gone. The PDF’s text is font-encoded, so I couldn’t verify it automatically.</span>
+          </span></label>
+      </li>
+      <li>
+        <label class="item"><input type="checkbox" id="proofread" data-priority="recommended"><span class="box"><svg><use href="#tick"/></svg></span>
+          <span class="body"><span class="title">Proofread everything</span><span class="tag tag--recommended">Recommended</span>
+            <span class="desc">Titles, taglines, dates and statuses. Security+ still says “In progress”; update it once you pass.</span>
+          </span></label>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="h-3">
+    <h2 id="h-3">Hosting on Vercel <span class="count" data-count-for="s3"></span></h2>
+    <ol class="items" data-section="s3">
+      <li>
+        <label class="item"><input type="checkbox" id="vercel-import" data-priority="blocker"><span class="box"><svg><use href="#tick"/></svg></span>
+          <span class="body"><span class="title">Import the repo in Vercel</span><span class="tag tag--blocker">Blocker</span>
+            <span class="desc">vercel.com → Add New → Project → pick your GitHub repo. It detects Next.js; keep the default build command.</span>
+          </span></label>
+      </li>
+      <li>
+        <label class="item"><input type="checkbox" id="node-version" data-priority="recommended"><span class="box"><svg><use href="#tick"/></svg></span>
+          <span class="body"><span class="title">Use Node.js 20.9 or newer</span><span class="tag tag--recommended">Recommended</span>
+            <span class="desc">Next.js 16 needs it. Project Settings → General → Node.js Version: 22.x (or 20.x).</span>
+          </span></label>
+      </li>
+      <li>
+        <label class="item"><input type="checkbox" id="env-vars" data-priority="blocker"><span class="box"><svg><use href="#tick"/></svg></span>
+          <span class="body"><span class="title">Add the environment variables</span><span class="tag tag--blocker">Blocker</span>
+            <span class="desc">Project Settings → Environment Variables, for Production and Preview. <strong>Never</strong> add <code>SUPABASE_SERVICE_ROLE_KEY</code>. <code>NEXT_PUBLIC_*</code> values are baked in at build time, so redeploy after changing any of them.</span>
+          </span></label>
+        <div class="snippet"><pre id="c-env">NEXT_PUBLIC_SUPABASE_URL=YOUR_SUPABASE_URL
+NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_ANON_KEY
+NEXT_PUBLIC_SITE_URL=https://YOUR_DOMAIN</pre><button type="button" class="copy" data-copy="c-env">Copy</button></div>
+      </li>
+      <li>
+        <label class="item"><input type="checkbox" id="first-deploy" data-priority="recommended"><span class="box"><svg><use href="#tick"/></svg></span>
+          <span class="body"><span class="title">Test on the vercel.app URL first</span><span class="tag tag--recommended">Recommended</span>
+            <span class="desc">Run the checks under <a href="#test-live">Test the live site</a> before you attach your domain.</span>
+          </span></label>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="h-4">
+    <h2 id="h-4">Domain &amp; HTTPS <span class="count" data-count-for="s4"></span></h2>
+    <ol class="items" data-section="s4">
+      <li>
+        <label class="item"><input type="checkbox" id="domain" data-priority="recommended"><span class="box"><svg><use href="#tick"/></svg></span>
+          <span class="body"><span class="title">Get a domain and point it at Vercel</span><span class="tag tag--recommended">Recommended</span>
+            <span class="desc">Add it under Project → Settings → Domains and create the DNS records Vercel shows. That’s usually an A record <code>76.76.21.21</code> for the bare domain and a CNAME to <code>cname.vercel-dns.com</code> for <code>www</code>. Make one the primary; Vercel redirects the other to it.</span>
+          </span></label>
+      </li>
+      <li>
+        <label class="item"><input type="checkbox" id="hsts" data-priority="important"><span class="box"><svg><use href="#tick"/></svg></span>
+          <span class="body"><span class="title">Decide on HSTS preload</span><span class="tag tag--important">Important</span>
+            <span class="desc"><code>next.config.ts</code> sends <code>Strict-Transport-Security</code> with <code>includeSubDomains; preload</code> for 2&nbsp;years. Once a browser sees it on your domain, <em>every</em> subdomain has to serve HTTPS for that long. Only submit to hstspreload.org when you’re sure. If you might ever run a plain-HTTP subdomain, drop <code>includeSubDomains; preload</code> first. <code>next.config.ts</code> is a protected file, so that’s your call.</span>
+          </span></label>
+      </li>
+      <li>
+        <label class="item"><input type="checkbox" id="site-url" data-priority="blocker"><span class="box"><svg><use href="#tick"/></svg></span>
+          <span class="body"><span class="title">Set NEXT_PUBLIC_SITE_URL to the final domain, then redeploy</span><span class="tag tag--blocker">Blocker</span>
+            <span class="desc">When it’s missing, the metadata falls back to <code>http://localhost:3000</code>, so link previews and canonical URLs break.</span>
+          </span></label>
+      </li>
+      <li>
+        <label class="item"><input type="checkbox" id="auth-urls" data-priority="blocker"><span class="box"><svg><use href="#tick"/></svg></span>
+          <span class="body"><span class="title">Give Supabase Auth your domain</span><span class="tag tag--blocker">Blocker</span>
+            <span class="desc">Supabase → Authentication → URL Configuration: set Site URL to <code>https://YOUR_DOMAIN</code>, and add <code>https://YOUR_DOMAIN/**</code> (plus your vercel.app URL, for previews) to the redirect URLs.</span>
+          </span></label>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="h-5">
+    <h2 id="h-5">Supabase in production <span class="count" data-count-for="s5"></span></h2>
+    <ol class="items" data-section="s5">
+      <li>
+        <label class="item"><input type="checkbox" id="no-pause" data-priority="important"><span class="box"><svg><use href="#tick"/></svg></span>
+          <span class="body"><span class="title">Keep the free project from pausing</span><span class="tag tag--important">Important</span>
+            <span class="desc">Free projects pause after about a week without traffic. While paused, the site quietly falls back to its built-in copy, pages hang about 7&nbsp;s on a DNS timeout, and Live fire’s database probes fail. Either move to the paid Pro plan, or ping the database every few days. A GitHub Actions job does that for you: add <code>SUPABASE_URL</code> and <code>SUPABASE_ANON_KEY</code> as repository secrets and commit the file below. GitHub turns off scheduled jobs after 60&nbsp;days without commits, so re-enable it if it stops.</span>
+          </span></label>
+        <div class="snippet"><pre id="c-ping"># .github/workflows/keep-supabase-awake.yml
+name: Keep Supabase awake
+on:
+  schedule:
+    - cron: "0 12 */3 * *"   # every 3 days
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: >
+          curl -fsS "${{ secrets.SUPABASE_URL }}/rest/v1/settings?select=key&amp;limit=1"
+          -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" > /dev/null</pre><button type="button" class="copy" data-copy="c-ping">Copy</button></div>
+      </li>
+      <li>
+        <label class="item"><input type="checkbox" id="backup" data-priority="recommended"><span class="box"><svg><use href="#tick"/></svg></span>
+          <span class="body"><span class="title">Back up the database</span><span class="tag tag--recommended">Recommended</span>
+            <span class="desc">The free plan has no point-in-time recovery. Before launch, save a dump. Get the connection string from Project Settings → Database.</span>
+          </span></label>
+        <div class="snippet"><pre id="c-dump">npx supabase db dump --db-url "YOUR_CONNECTION_STRING" -f backup-2026-10.sql</pre><button type="button" class="copy" data-copy="c-dump">Copy</button></div>
+      </li>
+      <li>
+        <label class="item"><input type="checkbox" id="settings-cleanup" data-priority="optional"><span class="box"><svg><use href="#tick"/></svg></span>
+          <span class="body"><span class="title">Delete retired settings keys</span><span class="tag tag--optional">Optional</span>
+            <span class="desc"><code>about</code>, <code>headline</code>, <code>subheadline</code>, <code>story_*</code>, <code>look_*</code>, <code>full_name</code> and <code>awards</code> aren’t read by the site anymore.</span>
+          </span></label>
+      </li>
+    </ol>
+  </section>
+
+  <section id="test-live" aria-labelledby="h-6">
+    <h2 id="h-6">Test the live site <span class="count" data-count-for="s6"></span></h2>
+    <ol class="items" data-section="s6">
+      <li>
+        <label class="item"><input type="checkbox" id="t-headers" data-priority="recommended"><span class="box"><svg><use href="#tick"/></svg></span>
+          <span class="body"><span class="title">Check the security headers</span><span class="tag tag--recommended">Recommended</span>
+            <span class="desc">DevTools → Network → the page request → Headers, or securityheaders.com. Expect Content-Security-Policy (with a nonce), Strict-Transport-Security, X-Frame-Options <code>DENY</code>, X-Content-Type-Options <code>nosniff</code>, Referrer-Policy, Permissions-Policy and Cross-Origin-Opener-Policy.</span>
+          </span></label>
+      </li>
+      <li>
+        <label class="item"><input type="checkbox" id="t-csp" data-priority="recommended"><span class="box"><svg><use href="#tick"/></svg></span>
+          <span class="body"><span class="title">See zero CSP errors</span><span class="tag tag--recommended">Recommended</span>
+            <span class="desc">Scroll the whole homepage and one project page with the DevTools console open. You shouldn’t see any “Refused to…” messages. After the login fix, check <code>/login</code> too.</span>
+          </span></label>
+      </li>
+      <li>
+        <label class="item"><input type="checkbox" id="t-livefire" data-priority="recommended"><span class="box"><svg><use href="#tick"/></svg></span>
+          <span class="body"><span class="title">Fire every Live fire probe</span><span class="tag tag--recommended">Recommended</span>
+            <span class="desc">On production, the admins table returns <code>200 []</code>, the write gets <code>401 permission denied</code>, <code>/admin</code> redirects to <code>/login</code>, the JS scan finds 0 secret keys, and the crack race finishes.</span>
+          </span></label>
+      </li>
+      <li>
+        <label class="item"><input type="checkbox" id="t-admin" data-priority="recommended"><span class="box"><svg><use href="#tick"/></svg></span>
+          <span class="body"><span class="title">Run the admin flow end to end</span><span class="tag tag--recommended">Recommended</span>
+            <span class="desc"><code>/login</code> → password → authenticator code → <code>/admin</code> → edit a project → save → see it on the site → sign out.</span>
+          </span></label>
+      </li>
+      <li>
+        <label class="item"><input type="checkbox" id="t-lighthouse" data-priority="recommended"><span class="box"><svg><use href="#tick"/></svg></span>
+          <span class="body"><span class="title">Run Lighthouse</span><span class="tag tag--recommended">Recommended</span>
+            <span class="desc">Chrome DevTools → Lighthouse, mobile and desktop, on <code>/</code> and one <code>/projects/…</code> page. Aim for Accessibility 95+; with the 3D, a Performance score of 80+ is good.</span>
+          </span></label>
+      </li>
+      <li>
+        <label class="item"><input type="checkbox" id="t-devices" data-priority="recommended"><span class="box"><svg><use href="#tick"/></svg></span>
+          <span class="body"><span class="title">Try real devices and browsers</span><span class="tag tag--recommended">Recommended</span>
+            <span class="desc">Safari on Mac, Safari on iPhone (including Low Power Mode), Chrome, Firefox and an Android phone. Also try a short laptop window (about 1440×790) and Reduce Motion turned on.</span>
+          </span></label>
+      </li>
+      <li>
+        <label class="item"><input type="checkbox" id="t-keyboard" data-priority="recommended"><span class="box"><svg><use href="#tick"/></svg></span>
+          <span class="body"><span class="title">Do a keyboard-only pass</span><span class="tag tag--recommended">Recommended</span>
+            <span class="desc">Tab through every section. Focus should always be visible, and the ring, Live fire and Spotlight should all work without a mouse.</span>
+          </span></label>
+      </li>
+      <li>
+        <label class="item"><input type="checkbox" id="t-404" data-priority="optional"><span class="box"><svg><use href="#tick"/></svg></span>
+          <span class="body"><span class="title">Check the 404 page</span><span class="tag tag--optional">Optional</span>
+            <span class="desc">Visit <code>/this-does-not-exist</code>.</span>
+          </span></label>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="h-7">
+    <h2 id="h-7">Search &amp; sharing <span class="count" data-count-for="s7"></span></h2>
+    <ol class="items" data-section="s7">
+      <li>
+        <label class="item"><input type="checkbox" id="sitemap" data-priority="recommended"><span class="box"><svg><use href="#tick"/></svg></span>
+          <span class="body"><span class="title">Add a sitemap</span><span class="tag tag--recommended">Recommended</span>
+            <span class="desc">There isn’t one yet. Add <code>src/app/sitemap.ts</code> listing <code>/</code>, <code>/specs</code> and each <code>/projects/&lt;slug&gt;</code>, then add the line below to <code>public/robots.txt</code>. Ask and I’ll write it.</span>
+          </span></label>
+        <div class="snippet"><pre id="c-robots">Sitemap: https://YOUR_DOMAIN/sitemap.xml</pre><button type="button" class="copy" data-copy="c-robots">Copy</button></div>
+      </li>
+      <li>
+        <label class="item"><input type="checkbox" id="search-console" data-priority="optional"><span class="box"><svg><use href="#tick"/></svg></span>
+          <span class="body"><span class="title">Verify in Google Search Console</span><span class="tag tag--optional">Optional</span>
+            <span class="desc">Add the domain, verify it with a DNS record, and submit the sitemap.</span>
+          </span></label>
+      </li>
+      <li>
+        <label class="item"><input type="checkbox" id="share-test" data-priority="recommended"><span class="box"><svg><use href="#tick"/></svg></span>
+          <span class="body"><span class="title">Test a link preview</span><span class="tag tag--recommended">Recommended</span>
+            <span class="desc">Once the preview image is in, paste your URL into a LinkedIn post draft or iMessage and check the title, description and image.</span>
+          </span></label>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="h-8">
+    <h2 id="h-8">Housekeeping <span class="count" data-count-for="s8"></span></h2>
+    <ol class="items" data-section="s8">
+      <li>
+        <label class="item"><input type="checkbox" id="readme" data-priority="optional"><span class="box"><svg><use href="#tick"/></svg></span>
+          <span class="body"><span class="title">Refresh the README</span><span class="tag tag--optional">Optional</span>
+            <span class="desc">It still describes Mission Control and other sections that were removed. Worth updating if the repo is public.</span>
+          </span></label>
+      </li>
+      <li>
+        <label class="item"><input type="checkbox" id="local-rebuild" data-priority="optional"><span class="box"><svg><use href="#tick"/></svg></span>
+          <span class="body"><span class="title">Rebuild your local server</span><span class="tag tag--optional">Optional</span>
+            <span class="desc">Your <code>:3001</code> server still runs the older build. Rebuild it to see the latest changes.</span>
+          </span></label>
+        <div class="snippet"><pre id="c-local">npm run build &amp;&amp; npm start -- -p 3001</pre><button type="button" class="copy" data-copy="c-local">Copy</button></div>
+      </li>
+      <li>
+        <label class="item"><input type="checkbox" id="analytics" data-priority="optional"><span class="box"><svg><use href="#tick"/></svg></span>
+          <span class="body"><span class="title">Analytics, if you want them</span><span class="tag tag--optional">Optional</span>
+            <span class="desc">Anything you add has to fit the strict CSP (nonce plus <code>strict-dynamic</code>). That means editing <code>src/proxy.ts</code>, a protected file, so ask first.</span>
+          </span></label>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="h-9">
+    <h2 id="h-9">After launch <span class="count" data-count-for="s9"></span></h2>
+    <ol class="items" data-section="s9">
+      <li>
+        <label class="item"><input type="checkbox" id="share-link" data-priority="recommended"><span class="box"><svg><use href="#tick"/></svg></span>
+          <span class="body"><span class="title">Put the link everywhere</span><span class="tag tag--recommended">Recommended</span>
+            <span class="desc">Your resume, LinkedIn, GitHub profile and email signature.</span>
+          </span></label>
+      </li>
+      <li>
+        <label class="item"><input type="checkbox" id="week-check" data-priority="recommended"><span class="box"><svg><use href="#tick"/></svg></span>
+          <span class="body"><span class="title">Check again after a quiet week</span><span class="tag tag--recommended">Recommended</span>
+            <span class="desc">If you’re still on the free plan, make sure Supabase didn’t pause and that pages still load quickly.</span>
+          </span></label>
+      </li>
+      <li>
+        <label class="item"><input type="checkbox" id="uptime" data-priority="optional"><span class="box"><svg><use href="#tick"/></svg></span>
+          <span class="body"><span class="title">Set up an uptime monitor</span><span class="tag tag--optional">Optional</span>
+            <span class="desc">A free uptime check (UptimeRobot, for example) emails you if the site goes down.</span>
+          </span></label>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="h-done">
+    <h2 id="h-done">Already handled</h2>
+    <p class="section-note">Checked in this build, on Oct&nbsp;25.</p>
+    <ul class="done-list">
+      <li><svg aria-hidden="true"><use href="#tick"/></svg><span>Security headers on every route: CSP with a per-request nonce, HSTS, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, COOP.</span></li>
+      <li><svg aria-hidden="true"><use href="#tick"/></svg><span>0 CSP violations on the homepage, on desktop, a short laptop window, a phone, with Reduce Motion, without WebGL and without JavaScript.</span></li>
+      <li><svg aria-hidden="true"><use href="#tick"/></svg><span>Row level security on every table, and anonymous insert, update and delete revoked. Supabase’s security advisor reports 0 issues.</span></li>
+      <li><svg aria-hidden="true"><use href="#tick"/></svg><span>Database migrations 0001 to 0003 applied to the live project.</span></li>
+      <li><svg aria-hidden="true"><use href="#tick"/></svg><span><code>robots.txt</code> keeps <code>/admin</code> and <code>/login</code> out of search results.</span></li>
+      <li><svg aria-hidden="true"><use href="#tick"/></svg><span><code>.env*</code> files are git-ignored, except <code>.env.example</code>.</span></li>
+      <li><svg aria-hidden="true"><use href="#tick"/></svg><span>The MacBook model’s CC BY 4.0 credit is in the footer and <code>CREDITS.md</code>.</span></li>
+      <li><svg aria-hidden="true"><use href="#tick"/></svg><span>Sign-in attempts are rate-limited, and Supabase Auth adds its own limits on top.</span></li>
+      <li><svg aria-hidden="true"><use href="#tick"/></svg><span>79 tests, TypeScript and lint all pass, and the production build is clean.</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    <button type="button" class="btn" id="print">Print</button>
+    <button type="button" class="btn" id="clear">Clear all checks</button>
+  </footer>
+  <p class="sr-only" aria-live="polite" id="announce"></p>
+</div>
+
+<script>
+  (function () {
+    var KEY = "sc-launch-checklist-v1";
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('.item input[type="checkbox"]'));
+    var announce = document.getElementById("announce");
+    var state = {};
+    try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { state = {}; }
+    boxes.forEach(function (b) { b.checked = !!state[b.id]; });
+
+    function save() {
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+    }
+    function render() {
+      var done = boxes.filter(function (b) { return b.checked; }).length;
+      var blockersLeft = boxes.filter(function (b) { return b.dataset.priority === "blocker" && !b.checked; }).length;
+      document.getElementById("count").textContent = done + " of " + boxes.length + " done";
+      var bl = document.getElementById("blockers");
+      bl.textContent = blockersLeft === 0 ? "No blockers left" : blockersLeft + (blockersLeft === 1 ? " blocker left" : " blockers left");
+      if (blockersLeft === 0) bl.setAttribute("data-zero", ""); else bl.removeAttribute("data-zero");
+      document.getElementById("bar").style.width = (boxes.length ? (done / boxes.length) * 100 : 0) + "%";
+      Array.prototype.forEach.call(document.querySelectorAll("[data-count-for]"), function (el) {
+        var list = document.querySelector('[data-section="' + el.getAttribute("data-count-for") + '"]');
+        var items = list ? list.querySelectorAll('input[type="checkbox"]') : [];
+        var d = Array.prototype.filter.call(items, function (b) { return b.checked; }).length;
+        el.textContent = d + "/" + items.length;
+      });
+    }
+    boxes.forEach(function (b) {
+      b.addEventListener("change", function () {
+        if (b.checked) state[b.id] = true; else delete state[b.id];
+        save();
+        render();
+      });
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll(".copy"), function (btn) {
+      btn.addEventListener("click", function () {
+        var pre = document.getElementById(btn.getAttribute("data-copy"));
+        var text = pre ? pre.innerText : "";
+        var done = function () {
+          btn.textContent = "Copied";
+          announce.textContent = "Copied to the clipboard";
+          setTimeout(function () { btn.textContent = "Copy"; }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { select(pre); });
+        } else {
+          select(pre);
+        }
+      });
+    });
+    function select(el) {
+      var r = document.createRange();
+      r.selectNodeContents(el);
+      var s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+      announce.textContent = "Selected. Press Command C to copy.";
+    }
+
+    document.getElementById("print").addEventListener("click", function () { window.print(); });
+
+    // Clearing everything is destructive, so it takes a second click within a few seconds.
+    var clearBtn = document.getElementById("clear");
+    var armed = 0;
+    clearBtn.addEventListener("click", function () {
+      if (!armed) {
+        clearBtn.setAttribute("data-armed", "");
+        clearBtn.textContent = "Click again to clear every check";
+        armed = setTimeout(function () {
+          armed = 0;
+          clearBtn.removeAttribute("data-armed");
+          clearBtn.textContent = "Clear all checks";
+        }, 3500);
+        return;
+      }
+      clearTimeout(armed);
+      armed = 0;
+      state = {};
+      boxes.forEach(function (b) { b.checked = false; });
+      save();
+      render();
+      clearBtn.removeAttribute("data-armed");
+      clearBtn.textContent = "Clear all checks";
+      announce.textContent = "All checks cleared";
+    });
+
+    render();
+  })();
+</script>
+</body>
+</html>

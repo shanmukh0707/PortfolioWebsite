@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>SpatialSurge · Home panel</title>
+    <link rel="stylesheet" href="spatialsurge.css" />
+    <style>
+      body {
+        width: 1280px;
+        height: 828px;
+      }
+      .home {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 660px;
+        transform: translate(-50%, -50%);
+      }
+      .card {
+        border-radius: 22px;
+        padding: 16px;
+        background: rgba(170, 184, 200, 0.13);
+        border: 1px solid rgba(170, 184, 200, 0.38);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .card.muted {
+        background: rgba(14, 18, 25, 0.28);
+        border-color: rgba(85, 102, 119, 0.24);
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .name {
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.45px;
+      }
+      .launch {
+        border-radius: 20px;
+        padding: 16px;
+        text-align: center;
+        background: linear-gradient(to right, rgba(170, 184, 200, 0.92), rgba(136, 153, 170, 0.85));
+        color: #04131b;
+        font-family: var(--mono);
+        font-weight: 600;
+        font-size: 13px;
+        letter-spacing: 1.4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="backdrop">
+      <div class="orb" style="left: 5%; top: -6%; width: 400px; height: 400px; background: rgba(170, 184, 200, 0.12)"></div>
+      <div class="orb" style="right: 2%; bottom: -8%; width: 330px; height: 330px; background: rgba(136, 153, 170, 0.08)"></div>
+
+      <div class="panel home">
+        <div class="head">
+          <div>
+            <p class="title">SPATIALSURGE</p>
+            <p class="subtitle">APPENDECTOMY MIXED-REALITY DEMO</p>
+          </div>
+          <span class="pill" style="background: rgba(136, 153, 170, 0.14); border: 1px solid rgba(136, 153, 170, 0.35); color: var(--green)"><i style="background: var(--green)"></i>PICO SPATIAL MODE</span>
+        </div>
+        <div class="divider"></div>
+
+        <div class="section">
+          <p class="body-l">
+            This demo is focused on one surgery: laparoscopic appendectomy. When you begin, the anatomy field appears in front of you, the AI assistant
+            opens to the left, and the surgical task list stays on the right.
+          </p>
+          <p class="body-m">Use the mic in the assistant panel to ask questions or say "next step", "go back", and "repeat that".</p>
+        </div>
+
+        <div class="card">
+          <div class="row">
+            <div>
+              <p class="name">Laparoscopic Appendectomy</p>
+              <p class="label" style="margin-top: 4px; color: var(--muted)">General Surgery &nbsp;|&nbsp; 45 min &nbsp;|&nbsp; 7 steps</p>
+            </div>
+            <span class="pill" style="background: rgba(170, 184, 200, 0.12); color: var(--cyan)"><i style="background: var(--cyan)"></i>INTERMEDIATE</span>
+          </div>
+          <p class="body-m">Minimally invasive removal of an inflamed vermiform appendix using a laparoscope and three abdominal trocars.</p>
+        </div>
+
+        <div class="card muted">
+          <div class="row">
+            <div>
+              <p class="name">Central Line Insertion (Right IJ)</p>
+              <p class="label" style="margin-top: 4px; color: var(--muted)">Critical Care &nbsp;|&nbsp; 20 min &nbsp;|&nbsp; 7 steps</p>
+            </div>
+            <span class="pill" style="background: rgba(136, 153, 170, 0.12); color: var(--green)"><i style="background: var(--green)"></i>INTRODUCTORY</span>
+          </div>
+        </div>
+
+        <div class="launch">BEGIN APPENDECTOMY DEMO</div>
+      </div>
+    </div>
+  </body>
+</html>

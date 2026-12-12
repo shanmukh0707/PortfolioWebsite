@@ -1,0 +1,776 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Portfolio Security Status</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+  /* Layout: intro, sticky jump bar, then five stacked sections (Before → Deploy → After → Passing → N/A); each task is a card with "covers #" tags and a how-to drawer. */
+  :root{
+    --bg:#f5f5f7; --surface:#ffffff; --surface-2:#efeff1; --fg:#1d1d1f; --muted:#6e6e73; --line:#d6d6db;
+    --accent:#0071e3; --pass:#1a7f37; --na:#8a8a8f;
+    --before:#b4530e; --deploy:#0b63c4; --after:#1a7f37;
+    --crit:#d7263d; --high:#c76e00; --med:#9a8400; --low:#8a8a8f;
+    --code-bg:#f0f0f3; --shadow:0 1px 3px rgba(0,0,0,.07),0 8px 24px rgba(0,0,0,.05);
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace; --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+    --ui:-apple-system,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --bg:#0a0a0b; --surface:#1c1c1e; --surface-2:#26262a; --fg:#f5f5f7; --muted:#9a9aa0; --line:#38383a;
+    --accent:#0a84ff; --pass:#30d158; --na:#86868b;
+    --before:#ffb27a; --deploy:#7aa2ff; --after:#5fd98a;
+    --crit:#ff6b6b; --high:#ff9f0a; --med:#e6c84a; --low:#86868b;
+    --code-bg:#141416; --shadow:0 1px 3px rgba(0,0,0,.5),0 8px 28px rgba(0,0,0,.45); color-scheme:dark;
+  }}
+  :root[data-theme="dark"]{
+    --bg:#0a0a0b; --surface:#1c1c1e; --surface-2:#26262a; --fg:#f5f5f7; --muted:#9a9aa0; --line:#38383a;
+    --accent:#0a84ff; --pass:#30d158; --na:#86868b;
+    --before:#ffb27a; --deploy:#7aa2ff; --after:#5fd98a;
+    --crit:#ff6b6b; --high:#ff9f0a; --med:#e6c84a; --low:#86868b;
+    --code-bg:#141416; --shadow:0 1px 3px rgba(0,0,0,.5),0 8px 28px rgba(0,0,0,.45); color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--fg);font-family:var(--ui);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  a{color:var(--accent)}
+  code{font-family:var(--mono);font-size:.86em;background:var(--surface-2);border-radius:4px;padding:1px 4px}
+
+  .intro{padding-block:22px 6px}
+  .titlerow{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,6vw,40px);margin:0;letter-spacing:.2px;line-height:1.1}
+  .asof{font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .themebtn{margin-left:auto;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;width:34px;height:34px;font-size:15px;cursor:pointer}
+  .verdict{margin:8px 0 0;color:var(--muted);font-size:14px;max-width:66ch}
+  .verdict b{color:var(--fg);font-weight:600}
+
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--bg)}
+  nav.jump{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line);margin-top:14px}
+  .jump-in{display:flex;gap:8px;align-items:center;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+  .jump-in::-webkit-scrollbar{display:none}
+  .jp{flex:none;font-family:var(--mono);font-size:11.5px;text-decoration:none;color:var(--fg);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 11px;display:inline-flex;gap:7px;align-items:center}
+  .jp .ct{color:var(--muted);font-variant-numeric:tabular-nums}
+  .jp i{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .overall{margin-left:auto;flex:none;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px;padding-left:6px}
+  .overall .bar{width:90px}
+
+  .bar{height:6px;border-radius:999px;background:var(--surface-2);overflow:hidden;border:1px solid var(--line)}
+  .bar>i{display:block;height:100%;width:0;background:var(--pc,var(--accent));transition:width .45s cubic-bezier(.4,0,.2,1)}
+
+  section.phase{margin-top:30px;scroll-margin-top:70px}
+  .ph-head{display:flex;gap:14px;align-items:flex-start;border-left:3px solid var(--pc);padding:2px 0 2px 14px}
+  .ph-num{font-family:var(--serif);font-size:38px;line-height:1;color:var(--pc)}
+  .ph-head h2{margin:0;font-size:21px;letter-spacing:.1px;text-wrap:balance}
+  .ph-head p{margin:3px 0 0;color:var(--muted);font-size:13.5px;max-width:62ch}
+  .ph-prog{margin:12px 0 0 17px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+  .ph-prog .bar{flex:1;max-width:260px}
+  .ph-prog b{color:var(--fg);font-variant-numeric:tabular-nums}
+  .ph-tools{margin-left:auto}
+  .linkbtn{background:none;border:0;color:var(--accent);font:inherit;font-size:12px;cursor:pointer;padding:0}
+  .p-before{--pc:var(--before)} .p-deploy{--pc:var(--deploy)} .p-after{--pc:var(--after)} .p-pass{--pc:var(--pass)} .p-na{--pc:var(--na)}
+
+  .tasks{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+  article.task{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:14px 16px;scroll-margin-top:70px}
+  .task-h{display:flex;gap:12px;align-items:flex-start}
+  .task-title{flex:1;min-width:0}
+  .tid{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--pc);letter-spacing:.04em}
+  .task h3{margin:1px 0 0;font-size:16px;font-weight:620;line-height:1.35;text-wrap:balance}
+  .task.done h3{color:var(--muted);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--muted) 55%,transparent)}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;font-size:11.5px;color:var(--muted)}
+  .cn{font-family:var(--mono);font-size:10.5px;border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--fg)}
+  .opt{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border-radius:4px;padding:0 5px;color:var(--muted);border:1px dashed var(--line)}
+  .pdot{width:7px;height:7px;border-radius:50%;display:inline-block}
+  .pdot.Critical{background:var(--crit)} .pdot.High{background:var(--high)} .pdot.Medium{background:var(--med)} .pdot.Low{background:var(--low)}
+  .why{margin:10px 0 0;font-size:13.5px;color:var(--muted)}
+  .why b{color:var(--fg);font-weight:600}
+
+  details.how{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+  details.how>summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--pc);list-style:none;display:flex;align-items:center;gap:6px;user-select:none}
+  details.how>summary::-webkit-details-marker{display:none}
+  details.how>summary::before{content:"▸";font-size:11px;transition:transform .2s}
+  details.how[open]>summary::before{transform:rotate(90deg)}
+  .how ol{margin:10px 0 2px;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:13.5px}
+  .how ol li::marker{font-family:var(--mono);color:var(--muted);font-size:12px}
+  .how .sub{color:var(--muted);font-size:12.5px}
+  .how .warn{border-left:2px solid var(--high);padding:6px 10px;background:color-mix(in srgb,var(--high) 8%,transparent);border-radius:0 6px 6px 0;font-size:12.5px}
+  .how .tip{border-left:2px solid var(--accent);padding:6px 10px;background:color-mix(in srgb,var(--accent) 7%,transparent);border-radius:0 6px 6px 0;font-size:12.5px}
+  .codewrap{position:relative;margin-top:6px}
+  pre{margin:0;background:var(--code-bg);border:1px solid var(--line);border-radius:9px;padding:10px 12px;overflow-x:auto;font-family:var(--mono);font-size:12px;line-height:1.55;white-space:pre}
+  .codewrap .fname{display:block;font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-bottom:3px}
+  .copy{position:absolute;top:6px;right:6px;font-family:var(--mono);font-size:10.5px;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:6px;padding:2px 7px;cursor:pointer}
+  .codewrap .fname+pre+.copy,.codewrap .fname~.copy{top:22px}
+  .copy:hover{color:var(--fg);border-color:var(--accent)}
+  table.recs{border-collapse:collapse;font-family:var(--mono);font-size:11.5px;min-width:480px}
+  table.recs th,table.recs td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+  table.recs th{background:var(--surface-2);font-weight:600}
+  .tablewrap{overflow-x:auto;margin-top:6px}
+
+  .cb{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin-top:2px;border:2px solid var(--line);border-radius:7px;cursor:pointer;background:var(--surface);display:grid;place-items:center;transition:all .15s}
+  .cb:hover{border-color:var(--pc,var(--accent))}
+  .cb:checked{background:var(--pc,var(--accent));border-color:var(--pc,var(--accent))}
+  .cb:checked::after{content:"✓";color:#fff;font-size:13px;font-weight:700}
+  .cb:focus-visible,.jp:focus-visible,.themebtn:focus-visible,.copy:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  details.fold{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+  details.fold>summary{cursor:pointer;padding:13px 16px;font-size:13.5px;font-weight:600;list-style:none;display:flex;gap:8px;align-items:center}
+  details.fold>summary::-webkit-details-marker{display:none}
+  details.fold>summary::before{content:"▸";font-size:11px;color:var(--muted);transition:transform .2s}
+  details.fold[open]>summary::before{transform:rotate(90deg)}
+  .area{padding:2px 16px 14px}
+  .area h4{margin:12px 0 4px;font-family:var(--mono);font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+  ul.items{list-style:none;margin:0;padding:0}
+  ul.items li{display:grid;grid-template-columns:44px 1fr;gap:8px;padding:6px 0;border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent);font-size:13px}
+  ul.items li:first-child{border-top:0}
+  ul.items .n{font-family:var(--mono);font-size:11.5px;color:var(--pc)}
+  ul.items .e{display:block;color:var(--muted);font-size:12px}
+
+  footer{padding-block:34px 44px;color:var(--muted);font-size:12px;line-height:1.65}
+  footer h4{margin:0 0 6px;font-size:12px;color:var(--fg)}
+  footer ul{margin:0;padding-left:18px}
+
+  @media (max-width:560px){
+    .overall .bar{display:none}
+    .ph-num{font-size:30px}
+    .ph-prog{margin-left:0}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap intro">
+  <div class="titlerow">
+    <h1>Portfolio Security Status</h1>
+    <span class="asof">audited 2026-10-28 · Next 16.4.3 · Cloudflare Workers</span>
+    <button class="themebtn" id="theme" title="Toggle theme" aria-label="Toggle theme">◐</button>
+  </div>
+  <p class="verdict"><b>The code is hardened and the dependency fixes are in</b> (npm audit: 0, including a critical Next.js hole fixed by 16.4.3). Of the 134 checkpoints, <b>64 pass</b> and <b>18 don't apply</b>. The other 52 fall into three stages below. Work through them top to bottom; every task lists the checklist items it closes.</p>
+</div>
+
+<nav class="jump" aria-label="Sections">
+  <div class="wrap jump-in">
+    <a class="jp" href="#before"><i style="background:var(--before)"></i>① Before deploy <span class="ct" data-count="before"></span></a>
+    <a class="jp" href="#deploy"><i style="background:var(--deploy)"></i>② Deploy <span class="ct" data-count="deploy"></span></a>
+    <a class="jp" href="#after"><i style="background:var(--after)"></i>③ After launch <span class="ct" data-count="after"></span></a>
+    <a class="jp" href="#passing"><i style="background:var(--pass)"></i>Passing <span class="ct">64</span></a>
+    <a class="jp" href="#na"><i style="background:var(--na)"></i>N/A <span class="ct">18</span></a>
+    <span class="overall"><span class="bar"><i id="ov-bar"></i></span><span id="ov-txt">0 / 0</span></span>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============================ ① BEFORE ============================ -->
+<section class="phase p-before" id="before" data-phase="before">
+  <div class="ph-head"><span class="ph-num">①</span><div>
+    <h2>Fix before you deploy</h2>
+    <p>Accounts, repository and build setup. None of this needs a domain yet. Do B1 first: every later step happens inside these accounts.</p>
+  </div></div>
+  <div class="ph-prog"><span class="bar"><i></i></span><span><b class="pd">0</b> / <b class="pt">0</b> done</span><span class="ph-tools"><button class="linkbtn" data-toggle="before">Collapse all</button></span></div>
+  <div class="tasks">
+
+  <article class="task" data-task="B1">
+    <div class="task-h"><input type="checkbox" class="cb" aria-label="Mark B1 done">
+      <div class="task-title"><span class="tid">B1</span><h3>Lock down every account that can change the site</h3>
+        <div class="meta"><span class="pdot Critical"></span>Critical · Covers <span class="cn">#116</span><span class="cn">#117</span><span class="cn">#118</span><span class="cn">#68</span></div></div></div>
+    <p class="why">Most portfolio compromises are account takeovers, not exploits. h4cker's cloud baseline treats <b>MFA as mandatory</b> and puts accounts on <b>your side of the shared-responsibility line</b>: Cloudflare secures its network, you secure who can log into it. Cloudflare is also your DNS provider, so one account covers #117 and #68.</p>
+    <details class="how" open><summary>How to fix</summary><ol>
+      <li><b>Gmail first</b> (it can reset everything else): myaccount.google.com → Security → turn on 2-Step Verification, add a <b>passkey</b>, then “Backup codes” → generate. Check the recovery email and phone are still yours.</li>
+      <li><b>GitHub:</b> Settings → Password and authentication → add a <b>passkey</b> (or security key), enable two-factor, then download the recovery codes.</li>
+      <li><b>Cloudflare:</b> create the account at dash.cloudflare.com with that Gmail, then My Profile → Authentication → add a security key or authenticator app and save the backup codes.</li>
+      <li><b>Supabase</b> (not in the checklist, but it controls your database): supabase.com/dashboard → Account → Security → enable MFA.</li>
+      <li>Store all recovery codes in a password manager (secret-knowledge lists <b>KeePassXC</b> and <b>Bitwarden</b>) plus one printed copy kept offline.</li>
+    </ol></details>
+  </article>
+
+  <article class="task" data-task="B2">
+    <div class="task-h"><input type="checkbox" class="cb" aria-label="Mark B2 done">
+      <div class="task-title"><span class="tid">B2</span><h3>Scan for secrets, then put the project under Git</h3>
+        <div class="meta"><span class="pdot High"></span>High · Prerequisite for <span class="cn">#84</span><span class="cn">#93</span><span class="cn">#120</span><span class="cn">#86</span></div></div></div>
+    <p class="why">There is no <code>.git</code> folder today, so nothing is backed up or protected. Scan before the first commit: anything committed once stays in history even after you delete it (checklist #114).</p>
+    <details class="how" open><summary>How to fix</summary><ol>
+      <li>Decide <b>public or private</b> (see the warning below), then create an <b>empty</b> repository on github.com (no README).</li>
+      <li>If it will be public, keep the content backups out first: add <code>supabase/backups/</code> to <code>.gitignore</code>. They include rows you haven't published.</li>
+      <li>Install Gitleaks and scan the folder:
+        <div class="codewrap"><pre>brew install gitleaks
+cd ~/Downloads/Projects/Other/portfolio
+gitleaks dir . --verbose</pre></div>
+        <span class="sub">Expected: no hits. Your keys live in the macOS Keychain (<code>docs/SECRETS.md</code>), and <code>.gitleaks.toml</code> only skips Next.js's own build keys and the hash baseline. Anything else, stop and tell me.</span></li>
+      <li>Initialise and check what will be committed:
+        <div class="codewrap"><pre>git init -b main
+git add -A
+git status --short | grep -iE "\.env|\.pem|backups"</pre></div>
+        <span class="sub">Only <code>.env.example</code> should appear.</span></li>
+      <li>Add a pre-commit hook so a secret can never be committed by accident:
+        <div class="codewrap"><pre>printf '#!/bin/sh\ngitleaks git --pre-commit --staged --redact -v\n' &gt; .git/hooks/pre-commit
+chmod +x .git/hooks/pre-commit</pre></div></li>
+      <li>Commit and push:
+        <div class="codewrap"><pre>git commit -m "Initial commit"
+git remote add origin https://github.com/&lt;you&gt;/&lt;repo&gt;.git
+git push -u origin main</pre></div></li>
+    </ol>
+    <p class="warn"><b>Public or private?</b> On a free GitHub account, branch rulesets (#120) and secret scanning with push protection (#93) only work on <b>public</b> repos. Private repos need GitHub Pro (about $4/mo) for rulesets, and full secret scanning needs a paid org plan. Your security relies on RLS and MFA rather than hidden code, so public is safe once <code>supabase/backups/</code> is excluded. If you stay private, the Gitleaks hook above is your secret guard.</p>
+    </details>
+  </article>
+
+  <article class="task" data-task="B3">
+    <div class="task-h"><input type="checkbox" class="cb" aria-label="Mark B3 done">
+      <div class="task-title"><span class="tid">B3</span><h3>Turn on GitHub's repository guards</h3>
+        <div class="meta"><span class="pdot High"></span>High · Covers <span class="cn">#93</span><span class="cn">#120</span><span class="cn">#86</span><span class="cn">#119</span><span class="cn">#122</span></div></div></div>
+    <p class="why">The same least-privilege rule h4cker applies to cloud IAM, applied to the repo: nothing can force-push or delete <code>main</code>, a leaked token is blocked at push time, and vulnerable dependencies open a pull request on their own.</p>
+    <details class="how" open><summary>How to fix</summary><ol>
+      <li>Repo → Settings → <b>Advanced Security</b>: turn on Dependabot alerts and Dependabot security updates. On a public repo, also turn on Secret Protection and Push protection.</li>
+      <li>Repo → Settings → Rules → <b>Rulesets</b> → New branch ruleset: target the default branch, enable <b>Restrict deletions</b> and <b>Block force pushes</b>, and set it to Active. Requiring pull requests is optional when you work alone.</li>
+      <li>Add <code>.github/dependabot.yml</code>. The cooldown matches your <code>.npmrc</code> so brand-new releases wait 3 days:
+        <div class="codewrap"><span class="fname">.github/dependabot.yml</span><pre>version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 3
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"</pre></div></li>
+      <li><b>Tokens (#119):</b> github.com/settings/tokens → delete classic tokens you don't use. Anything new should be a <b>fine-grained</b> token limited to one repo, with the fewest permissions and an expiry date. Also review Settings → Applications and SSH keys and remove anything you don't recognise.</li>
+      <li><b>Collaborators (#122):</b> Settings → Collaborators should be empty, or list only people who need write access.</li>
+    </ol></details>
+  </article>
+
+  <article class="task" data-task="B4">
+    <div class="task-h"><input type="checkbox" class="cb" aria-label="Mark B4 done">
+      <div class="task-title"><span class="tid">B4</span><h3>If you add CI: lock workflows down</h3>
+        <div class="meta"><span class="pdot High"></span>High · Covers <span class="cn">#91</span><span class="cn">#92</span> <span class="opt">only with Actions</span></div></div></div>
+    <p class="why">In March 2025 the tag of a popular action was repointed to malicious code and leaked secrets from 23,000 repos. A full commit SHA can't be moved. Skip this task if you deploy from your laptop and add no workflows.</p>
+    <details class="how" open><summary>How to fix</summary><ol>
+      <li>Use this as <code>.github/workflows/ci.yml</code>. Read-only permissions are the default for every job:
+        <div class="codewrap"><span class="fname">.github/workflows/ci.yml</span><pre>name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@&lt;40-char-SHA&gt;     # vX.Y.Z
+      - uses: actions/setup-node@&lt;40-char-SHA&gt;   # vX.Y.Z
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm audit --audit-level=high</pre></div></li>
+      <li>Get each SHA from the action's Releases page: open the latest tag and copy the full commit hash. Keep the version in the comment; Dependabot (B3) bumps both.</li>
+      <li>Never <code>echo</code> a secret in a step. If a job needs a secret, add <code>permissions</code> only to that job.</li>
+    </ol></details>
+  </article>
+
+  <article class="task" data-task="B5">
+    <div class="task-h"><input type="checkbox" class="cb" aria-label="Mark B5 done">
+      <div class="task-title"><span class="tid">B5</span><h3>Add the Cloudflare adapter (OpenNext)</h3>
+        <div class="meta"><span class="pdot Critical"></span>Critical · Required to host on Workers · keeps <span class="cn">#35</span> passing</div></div></div>
+    <p class="why">Cloudflare can't run a Next.js build by itself; <b>@opennextjs/cloudflare</b> converts it into a Worker. Your <code>proxy.ts</code> (nonce CSP + admin gate) runs on Node.js, which the adapter supports from <b>1.20.3</b> on, and a reported working pair is Next <b>16.4.3</b> + adapter 1.20.13 + Wrangler 4.153. I checked your app for the two known blockers (<code>runtime = "edge"</code> exports and <code>@opentelemetry/api</code>) and it has neither.</p>
+    <details class="how" open><summary>How to fix</summary><ol>
+      <li>Install:
+        <div class="codewrap"><pre>npm install @opennextjs/cloudflare@^1.20.13
+npm install --save-dev wrangler@^4.153.0</pre></div>
+        <span class="sub">If npm refuses a version for being newer than 3 days (your <code>.npmrc</code> cooldown), pin an exact version a few days older. If it warns about install scripts, run <code>npm install-scripts ls</code> and approve only the ones it lists (esbuild, workerd, sharp) with <code>npm install-scripts approve &lt;name&gt;</code>.</span></li>
+      <li>Create <code>wrangler.jsonc</code> in the project root. <code>observability</code> turns on Workers Logs, following h4cker's advice to keep logging on:
+        <div class="codewrap"><span class="fname">wrangler.jsonc</span><pre>{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "shan-portfolio",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-10-28",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "shan-portfolio" }],
+  "observability": { "enabled": true }
+}</pre></div>
+        <span class="sub">If Wrangler says the compatibility date is newer than it supports, use the date it suggests.</span></li>
+      <li>Create <code>open-next.config.ts</code>:
+        <div class="codewrap"><span class="fname">open-next.config.ts</span><pre>import { defineCloudflareConfig } from "@opennextjs/cloudflare";
+
+export default defineCloudflareConfig();</pre></div></li>
+      <li>Add these scripts to <code>package.json</code> next to the existing ones:
+        <div class="codewrap"><pre>"preview": "opennextjs-cloudflare build &amp;&amp; opennextjs-cloudflare preview",
+"deploy": "opennextjs-cloudflare build &amp;&amp; opennextjs-cloudflare deploy",
+"upload": "opennextjs-cloudflare build &amp;&amp; opennextjs-cloudflare upload",
+"cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"</pre></div></li>
+      <li>Add to <code>.gitignore</code>, and create <code>.dev.vars</code> containing <code>NEXTJS_ENV=development</code>:
+        <div class="codewrap"><pre>.open-next
+.wrangler
+.dev.vars*</pre></div></li>
+      <li>In <code>next.config.ts</code>, add <code>images: { unoptimized: true }</code> inside <code>nextConfig</code> and the dev helper at the bottom. Leave <code>securityHeaders</code> exactly as is. You don't use <code>next/image</code>, so this simply switches off the <code>/_next/image</code> endpoint, the surface behind the critical 16.3.5 advisory.
+        <div class="codewrap"><span class="fname">next.config.ts (additions)</span><pre>import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+// …inside nextConfig:
+  images: { unoptimized: true },
+// …after export default:
+initOpenNextCloudflareForDev();</pre></div></li>
+      <li><b>Asset headers:</b> on Workers, files in <code>public/</code> and <code>/_next/static</code> are served <b>without running your app</b>, so <code>next.config.ts</code> headers never reach them. Create <code>public/_headers</code> so assets keep HSTS, nosniff and the rest. It applies only to static files, so pages won't get duplicate headers:
+        <div class="codewrap"><span class="fname">public/_headers</span><pre>/*
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable</pre></div></li>
+      <li><code>NEXT_PUBLIC_*</code> values are baked in <b>at build time</b>. Deploying from your Mac reads them from your Keychain (<code>npm run build</code> loads them). If you later build on Cloudflare, add the same three as <b>build</b> variables, and never the service-role key.</li>
+    </ol></details>
+  </article>
+
+  <article class="task" data-task="B6">
+    <div class="task-h"><input type="checkbox" class="cb" aria-label="Mark B6 done">
+      <div class="task-title"><span class="tid">B6</span><h3>Run it on the Workers runtime locally and verify</h3>
+        <div class="meta"><span class="pdot Critical"></span>Critical · Closes the pending <code>/login</code> nonce check · protects <span class="cn">#17–23</span><span class="cn">#47</span><span class="cn">#102</span></div></div></div>
+    <p class="why">The <code>/login</code> fix (<code>force-dynamic</code>) and the Next upgrade passed the type check, but neither has run in a real build yet. This proves everything works on Cloudflare's actual runtime before anyone can see it. The preview uses port 8787, so it won't touch your server on :3001.</p>
+    <details class="how" open><summary>How to fix</summary><ol>
+      <li>Normal checks, then the Workers preview:
+        <div class="codewrap"><pre>npm run build &amp;&amp; npm test &amp;&amp; npm run lint
+npm run preview</pre></div></li>
+      <li>In a second terminal:
+        <div class="codewrap"><pre>curl -sI http://localhost:8787/ | grep -iE "content-security|strict-transport|x-frame"
+curl -s  http://localhost:8787/login | grep -o 'nonce="[^"]*"' | head -3
+curl -sI http://localhost:8787/admin | grep -i "^location"
+curl -sI http://localhost:8787/robots.txt | grep -i nosniff</pre></div>
+        <span class="sub">Pass = a CSP header on <code>/</code>; <b>nonces present</b> on <code>/login</code> (before the fix there were none); <code>/admin</code> redirects to <code>/login</code>; <code>robots.txt</code> carries nosniff from <code>_headers</code>.</span></li>
+      <li>Open <code>http://localhost:8787/login</code> in a browser, open DevTools → Console, and confirm <b>0 CSP errors</b> (there used to be 12). Sign in end to end, including the TOTP step.</li>
+      <li>Check the Worker size:
+        <div class="codewrap"><pre>npx wrangler deploy --dry-run --outdir .wrangler/dry</pre></div>
+        <span class="sub">The gzip size must be ≤ 3 MiB on the Workers Free plan or ≤ 10 MiB on Paid ($5/mo). The 3D libraries ship to the browser, not the Worker, but check before relying on Free.</span></li>
+    </ol></details>
+  </article>
+
+  <article class="task" data-task="B7">
+    <div class="task-h"><input type="checkbox" class="cb" aria-label="Mark B7 done">
+      <div class="task-title"><span class="tid">B7</span><h3>Optional header extras</h3>
+        <div class="meta"><span class="pdot Low"></span>Low · Covers <span class="cn">#31</span><span class="cn">#25</span><span class="cn">#50</span><span class="cn">#42</span> <span class="opt">optional · frozen zone</span></div></div></div>
+    <p class="why">These four touch the CSP, header and login files you've kept unchanged, so I haven't changed them. None blocks launch: each is Low priority, and #42 is already covered by other cookie protections. My recommendation for each is in bold.</p>
+    <details class="how"><summary>How to fix</summary><ol>
+      <li><b>#31 Cross-Origin-Resource-Policy — do it (5 minutes).</b> Add <code>{ key: "Cross-Origin-Resource-Policy", value: "same-origin" }</code> to <code>securityHeaders</code> in <code>next.config.ts</code> and the same line under <code>/*</code> in <code>public/_headers</code>. Everything the site loads is same-origin, so nothing breaks; it stops other sites hot-linking your models and images. Re-run B6.</li>
+      <li><b>#25 CSP reporting — skip unless you'll read the reports.</b> To add it: append <code>report-to csp</code> to the list in <code>buildCsp()</code> in <code>proxy.ts</code>, and send <code>Reporting-Endpoints: csp="https://&lt;endpoint&gt;"</code> from the same place. A free report-uri.com account is the simplest endpoint.</li>
+      <li><b>#50 Clear-Site-Data on logout — nice to have.</b> Server actions can't set this header, so sign-out would move into a small <code>POST</code> route handler (for example <code>app/logout/route.ts</code>) that calls <code>supabase.auth.signOut()</code> and redirects with <code>Clear-Site-Data: "cache", "cookies", "storage"</code>. This changes the login flow, so only with your OK.</li>
+      <li><b>#42 <code>__Host-</code> cookie prefix — skip.</b> Supabase names its own cookies. You can override the name with <code>cookieOptions.name</code> in both <code>createServerClient</code> calls, but <code>__Host-</code> cookies refuse to work without HTTPS, which makes local login fragile. Your cookies are already HttpOnly, Secure, SameSite=Lax and Path=/.</li>
+    </ol></details>
+  </article>
+  </div>
+</section>
+
+<!-- ============================ ② DEPLOY ============================ -->
+<section class="phase p-deploy" id="deploy" data-phase="deploy">
+  <div class="ph-head"><span class="ph-num">②</span><div>
+    <h2>Deploy: how to go live on Cloudflare</h2>
+    <p>The go-live sequence, in order. D3 is the only step that costs money: the domain itself.</p>
+  </div></div>
+  <div class="ph-prog"><span class="bar"><i></i></span><span><b class="pd">0</b> / <b class="pt">0</b> done</span><span class="ph-tools"><button class="linkbtn" data-toggle="deploy">Expand all</button></span></div>
+  <div class="tasks">
+
+  <article class="task" data-task="D1">
+    <div class="task-h"><input type="checkbox" class="cb" aria-label="Mark D1 done">
+      <div class="task-title"><span class="tid">D1</span><h3>First deploy to a <code>workers.dev</code> address</h3>
+        <div class="meta"><span class="pdot Critical"></span>Critical · keeps <span class="cn">#104</span><span class="cn">#106</span> passing</div></div></div>
+    <p class="why">A private test run on Cloudflare's own subdomain before any domain is involved.</p>
+    <details class="how"><summary>How to do it</summary><ol>
+      <li>Log Wrangler into your (MFA-protected) Cloudflare account, then deploy:
+        <div class="codewrap"><pre>npx wrangler login
+npm run deploy</pre></div></li>
+      <li>Open the printed <code>https://shan-portfolio.&lt;you&gt;.workers.dev</code> URL and repeat the B6 checks against it.</li>
+      <li>The deploy only needs the three <code>NEXT_PUBLIC_*</code> values already in your Keychain. Never put <code>SUPABASE_SERVICE_ROLE_KEY</code> anywhere Cloudflare can read it.</li>
+    </ol></details>
+  </article>
+
+  <article class="task" data-task="D2">
+    <div class="task-h"><input type="checkbox" class="cb" aria-label="Mark D2 done">
+      <div class="task-title"><span class="tid">D2</span><h3>Buy the domain and secure the registrar</h3>
+        <div class="meta"><span class="pdot Critical"></span>Critical · Covers <span class="cn">#64</span><span class="cn">#65</span><span class="cn">#66</span><span class="cn">#67</span></div></div></div>
+    <p class="why">Whoever controls the registrar controls the site. <b>Cloudflare Registrar</b> is the simplest choice: at-cost pricing, free WHOIS redaction, one-click DNSSEC, and the same MFA-protected account.</p>
+    <details class="how"><summary>How to do it</summary><ol>
+      <li>Cloudflare dashboard → Domain Registration → Register, or transfer a domain you already own.</li>
+      <li>Turn on <b>auto-renew</b> and add a backup payment method. Expired domains get re-registered and used against their old owners.</li>
+      <li>Confirm the domain is <b>locked</b> (transfer lock) and WHOIS shows redacted contact details. If you use another registrar, turn on its MFA too (#64).</li>
+    </ol></details>
+  </article>
+
+  <article class="task" data-task="D3">
+    <div class="task-h"><input type="checkbox" class="cb" aria-label="Mark D3 done">
+      <div class="task-title"><span class="tid">D3</span><h3>Point the domain at the Worker, HTTPS everywhere</h3>
+        <div class="meta"><span class="pdot Critical"></span>Critical · Covers <span class="cn">#1</span><span class="cn">#2</span><span class="cn">#3</span><span class="cn">#5</span><span class="cn">#6</span></div></div></div>
+    <p class="why">Cloudflare issues and renews the certificate automatically. These settings make sure plain HTTP can never be used.</p>
+    <details class="how"><summary>How to do it</summary><ol>
+      <li>Workers &amp; Pages → shan-portfolio → Settings → Domains &amp; Routes → <b>Add Custom Domain</b>: add the apex (<code>yourdomain.com</code>) and <code>www.yourdomain.com</code>. Cloudflare creates the DNS records and certificates.</li>
+      <li>SSL/TLS → Edge Certificates: <b>Always Use HTTPS</b> on, <b>Minimum TLS Version 1.2</b>, <b>TLS 1.3</b> on, Automatic HTTPS Rewrites on. Leave Cloudflare's own HSTS setting <b>off</b>; your app already sends HSTS, and two copies fail #10.</li>
+      <li>Rules → Redirect Rules → template <b>“Redirect from WWW to root”</b> (301, keep the path and query string). HTTP is upgraded on the same host first, then www goes to the apex (#2).</li>
+      <li>Run <code>npm run secrets -- set NEXT_PUBLIC_SITE_URL</code>, enter <code>https://yourdomain.com</code>, and run <code>npm run deploy</code> again.</li>
+      <li>Once the domain works, go back to Domains &amp; Routes and <b>disable the <code>workers.dev</code> route and Preview URLs</b>, so the site has no second, unprotected address.</li>
+      <li>Supabase → Authentication → URL Configuration: set the Site URL to the new domain.</li>
+    </ol></details>
+  </article>
+
+  <article class="task" data-task="D4">
+    <div class="task-h"><input type="checkbox" class="cb" aria-label="Mark D4 done">
+      <div class="task-title"><span class="tid">D4</span><h3>DNS hygiene: DNSSEC, CAA, nothing dangling</h3>
+        <div class="meta"><span class="pdot Critical"></span>Critical · Covers <span class="cn">#69</span><span class="cn">#13</span><span class="cn">#70</span><span class="cn">#71</span><span class="cn">#73</span></div></div></div>
+    <p class="why">DNSSEC stops forged DNS answers. CAA limits which certificate authorities may issue for you. Dangling records are how subdomain takeovers happen.</p>
+    <details class="how"><summary>How to do it</summary><ol>
+      <li>DNS → Settings → <b>DNSSEC → Enable</b>. With Cloudflare Registrar the DS record is published for you; with another registrar, copy the DS record there. Check it with <b>dnssec-debugger.verisignlabs.com</b> (from secret-knowledge).</li>
+      <li>SSL/TLS → Edge Certificates shows which CA issued your certificate. Add a CAA record for it, e.g. <code>CAA 0 issue "letsencrypt.org"</code>. When CAA records exist, Cloudflare adds the CAs it needs for its own certificates automatically. Afterwards, confirm the certificate still shows Active.</li>
+      <li>DNS → Records: delete anything you don't recognise or that points at a service you no longer run. Don't create wildcard (<code>*</code>) records.</li>
+    </ol></details>
+  </article>
+
+  <article class="task" data-task="D5">
+    <div class="task-h"><input type="checkbox" class="cb" aria-label="Mark D5 done">
+      <div class="task-title"><span class="tid">D5</span><h3>Email records, even though the domain sends no mail</h3>
+        <div class="meta"><span class="pdot High"></span>High · Covers <span class="cn">#74</span><span class="cn">#75</span><span class="cn">#76</span><span class="cn">#77</span></div></div></div>
+    <p class="why">Without these records, anyone can send phishing that appears to come from your domain and your name. These tell every mail server to reject it.</p>
+    <details class="how"><summary>How to do it</summary><ol>
+      <li>Email → <b>DMARC Management</b> → enable it. It gives you a free report address to use as <code>rua</code> below.</li>
+      <li>Add these in DNS → Records:
+        <div class="tablewrap"><table class="recs">
+          <tr><th>Type</th><th>Name</th><th>Content</th></tr>
+          <tr><td>MX</td><td>@</td><td>. (priority 0), the “null MX”: this domain receives no mail</td></tr>
+          <tr><td>TXT</td><td>@</td><td>v=spf1 -all</td></tr>
+          <tr><td>TXT</td><td>*._domainkey</td><td>v=DKIM1; p=</td></tr>
+          <tr><td>TXT</td><td>_dmarc</td><td>v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s; rua=mailto:&lt;address from step 1&gt;</td></tr>
+        </table></div></li>
+      <li>If you later want <code>you@yourdomain</code> forwarded to Gmail with Cloudflare Email Routing, replace the MX and SPF records with the ones Email Routing adds.</li>
+    </ol></details>
+  </article>
+
+  <article class="task" data-task="D6">
+    <div class="task-h"><input type="checkbox" class="cb" aria-label="Mark D6 done">
+      <div class="task-title"><span class="tid">D6</span><h3>Turn on Cloudflare's security edge</h3>
+        <div class="meta"><span class="pdot High"></span>High · Covers <span class="cn">#53</span><span class="cn">#59</span><span class="cn">#55</span></div></div></div>
+    <p class="why">Your login limiter lives in memory, so each Worker instance keeps its own count. One edge rule counts attempts across all of them (h4cker's API checklist lists rate limiting on its own).</p>
+    <details class="how"><summary>How to do it</summary><ol>
+      <li>Security → WAF → <b>Managed rules</b>: confirm the Cloudflare Free Managed Ruleset is on.</li>
+      <li>Security → WAF → <b>Rate limiting rules</b> → Create: when <i>URI Path</i> starts with <code>/login</code> and <i>Request Method</i> equals <code>POST</code>, allow 5 requests per 10 seconds per IP, then Block. The Free plan allows exactly one rule; this is the one to use it on.</li>
+      <li>Security → Bots: turn on <b>Bot Fight Mode</b>, and <b>Block AI bots</b> if you don't want the site used for AI training (#59).</li>
+      <li>Workers Free has no overage charges: requests simply fail past the daily limit, so there's no surprise bill. If you upgrade to Paid, set a usage notification under Billing (#55).</li>
+    </ol></details>
+  </article>
+
+  <article class="task" data-task="D7">
+    <div class="task-h"><input type="checkbox" class="cb" aria-label="Mark D7 done">
+      <div class="task-title"><span class="tid">D7</span><h3>Put Cloudflare Access in front of <code>/admin</code></h3>
+        <div class="meta"><span class="pdot Medium"></span>Medium · Covers <span class="cn">#121</span></div></div></div>
+    <p class="why">This adds a second, separate gate: strangers never even reach your MFA login. It's free for up to 50 users.</p>
+    <details class="how"><summary>How to do it</summary><ol>
+      <li>Zero Trust → Access → Applications → <b>Add an application → Self-hosted</b>. Add the paths <code>yourdomain.com/admin*</code> and <code>yourdomain.com/login*</code>.</li>
+      <li>Policy: Action <b>Allow</b>, Include → Emails → your Gmail address. Access emails you a one-time code before the page loads.</li>
+      <li>Open <code>/admin</code> in a private window to confirm Access appears first, then your own login.</li>
+    </ol></details>
+  </article>
+
+  <article class="task" data-task="D8">
+    <div class="task-h"><input type="checkbox" class="cb" aria-label="Mark D8 done">
+      <div class="task-title"><span class="tid">D8</span><h3>Publish <code>security.txt</code></h3>
+        <div class="meta"><span class="pdot Medium"></span>Medium · Covers <span class="cn">#128</span></div></div></div>
+    <p class="why">It tells researchers how to reach you (RFC 9116), and it's a good signal for a security student's site. Send me the domain and I'll write the file.</p>
+    <details class="how"><summary>How to do it</summary><ol>
+      <li>Create <code>public/.well-known/security.txt</code>:
+        <div class="codewrap"><span class="fname">public/.well-known/security.txt</span><pre>Contact: mailto:&lt;the email shown on your site&gt;
+Expires: 2027-10-01T00:00:00Z
+Preferred-Languages: en
+Canonical: https://yourdomain.com/.well-known/security.txt</pre></div></li>
+      <li>Redeploy, then check <code>curl -sI https://yourdomain.com/.well-known/security.txt</code> shows <code>text/plain</code>. Set a reminder to renew <code>Expires</code> before it lapses.</li>
+    </ol></details>
+  </article>
+  </div>
+</section>
+
+<!-- ============================ ③ AFTER ============================ -->
+<section class="phase p-after" id="after" data-phase="after">
+  <div class="ph-head"><span class="ph-num">③</span><div>
+    <h2>After launch</h2>
+    <p>Prove it from the outside, then keep watching. h4cker's monitoring guidance: set a baseline, alert on changes, re-test on a schedule.</p>
+  </div></div>
+  <div class="ph-prog"><span class="bar"><i></i></span><span><b class="pd">0</b> / <b class="pt">0</b> done</span><span class="ph-tools"><button class="linkbtn" data-toggle="after">Expand all</button></span></div>
+  <div class="tasks">
+
+  <article class="task" data-task="F1">
+    <div class="task-h"><input type="checkbox" class="cb" aria-label="Mark F1 done">
+      <div class="task-title"><span class="tid">F1</span><h3>Scan the live site</h3>
+        <div class="meta"><span class="pdot High"></span>High · Covers <span class="cn">#16</span><span class="cn">#37</span><span class="cn">#49</span><span class="cn">#134</span></div></div></div>
+    <p class="why">The audit so far tested your local server. These tools grade what visitors actually receive.</p>
+    <details class="how"><summary>How to do it</summary><ol>
+      <li>Web graders (all listed in secret-knowledge): <b>SSL Labs</b> (target A+), <b>MDN HTTP Observatory</b> (A+), <b>securityheaders.com</b>, <b>CSP Evaluator</b>, <b>internet.nl</b> (also checks DNSSEC and the email records).</li>
+      <li>Command-line alternative, also from secret-knowledge:
+        <div class="codewrap"><pre>brew install testssl
+testssl.sh --severity MEDIUM https://yourdomain.com</pre></div></li>
+      <li>Cache-poisoning test (#49). The result must be <code>0</code>:
+        <div class="codewrap"><pre>curl -s -H "X-Forwarded-Host: evil.example" https://yourdomain.com/ | grep -c evil.example</pre></div></li>
+      <li>Google Safe Browsing: search your domain at transparencyreport.google.com/safe-browsing (#134).</li>
+    </ol></details>
+  </article>
+
+  <article class="task" data-task="F2">
+    <div class="task-h"><input type="checkbox" class="cb" aria-label="Mark F2 done">
+      <div class="task-title"><span class="tid">F2</span><h3>Submit for HSTS preload</h3>
+        <div class="meta"><span class="pdot Low"></span>Low · Covers <span class="cn">#11</span></div></div></div>
+    <p class="why">Browsers then use HTTPS even on the first visit. Removal takes months, so only do this once every subdomain is HTTPS for good.</p>
+    <details class="how"><summary>How to do it</summary><ol>
+      <li>Wait a few days after launch with no problems, then enter the domain at <b>hstspreload.org</b>. Your header already meets the requirements: 2-year max-age, includeSubDomains and preload.</li>
+    </ol></details>
+  </article>
+
+  <article class="task" data-task="F3">
+    <div class="task-h"><input type="checkbox" class="cb" aria-label="Mark F3 done">
+      <div class="task-title"><span class="tid">F3</span><h3>Uptime, certificate and Certificate Transparency alerts</h3>
+        <div class="meta"><span class="pdot High"></span>High · Covers <span class="cn">#7</span><span class="cn">#14</span><span class="cn">#130</span></div></div></div>
+    <p class="why">Let's Encrypt no longer sends expiry emails, and certificate lifetimes keep shrinking, so you need your own alerts.</p>
+    <details class="how"><summary>How to do it</summary><ol>
+      <li><b>UptimeRobot</b> or <b>Better Stack</b> (free): an HTTPS monitor on your domain with “SSL expiry” alerts at 14 days.</li>
+      <li>SSL/TLS → Edge Certificates → turn on <b>Certificate Transparency Monitoring</b>. Cloudflare emails you when anyone gets a certificate for your domain. crt.sh is the manual alternative.</li>
+    </ol></details>
+  </article>
+
+  <article class="task" data-task="F4">
+    <div class="task-h"><input type="checkbox" class="cb" aria-label="Mark F4 done">
+      <div class="task-title"><span class="tid">F4</span><h3>Read your email reports</h3>
+        <div class="meta"><span class="pdot Low"></span>Low · Covers <span class="cn">#78</span><span class="cn">#79</span></div></div></div>
+    <p class="why">DMARC reports show who is trying to send mail as your domain.</p>
+    <details class="how"><summary>How to do it</summary><ol>
+      <li>Glance at Email → DMARC Management monthly. Every source should fail; that's the point.</li>
+      <li>MTA-STS and TLS-RPT (#79) only matter if the domain starts <b>receiving</b> mail. Skip them until then.</li>
+    </ol></details>
+  </article>
+
+  <article class="task" data-task="F5">
+    <div class="task-h"><input type="checkbox" class="cb" aria-label="Mark F5 done">
+      <div class="task-title"><span class="tid">F5</span><h3>Incident plan, backups and the panic button</h3>
+        <div class="meta"><span class="pdot Medium"></span>Medium · Covers <span class="cn">#52</span><span class="cn">#132</span><span class="cn">#133</span></div></div></div>
+    <p class="why">Decide now what to do if something goes wrong, so you aren't working it out during an incident.</p>
+    <details class="how"><summary>How to do it</summary><ol>
+      <li>Find <b>Under Attack Mode</b> (domain Overview → Quick Actions). It challenges every visitor during a flood (#52).</li>
+      <li>Backups (#132): the code is backed up once B2 pushes it to GitHub. Export DNS from DNS → Records → Import and Export → Export. For Supabase, keep a periodic table export as you did in <code>supabase/backups/</code>.</li>
+      <li>Write the 5-line plan (#133) somewhere you'll find it:
+        <div class="codewrap"><pre>1. Take it down:  Workers → shan-portfolio → Domains &amp; Routes → remove custom domains
+2. Rotate first:  Supabase anon key + DB password, GitHub tokens, Cloudflare API tokens
+3. Lock accounts: GitHub, Cloudflare, Supabase, Gmail — sign out other sessions
+4. Restore:       git revert / redeploy last good commit (npm run deploy)
+5. Contacts:      Cloudflare support, Supabase support, GitHub support</pre></div></li>
+    </ol></details>
+  </article>
+
+  <article class="task" data-task="F6">
+    <div class="task-h"><input type="checkbox" class="cb" aria-label="Mark F6 done">
+      <div class="task-title"><span class="tid">F6</span><h3>Quarterly re-check</h3>
+        <div class="meta"><span class="pdot Medium"></span>Medium · Covers <span class="cn">#131</span></div></div></div>
+    <p class="why">Configurations drift and new advisories appear, as 16.3.5 showed.</p>
+    <details class="how"><summary>How to do it</summary><ol>
+      <li>Every quarter and after big changes: run F1 again, <code>npm audit</code>, review Dependabot pull requests, and come back to this page.</li>
+    </ol></details>
+  </article>
+  </div>
+</section>
+
+<!-- ============================ PASSING ============================ -->
+<section class="phase p-pass" id="passing">
+  <div class="ph-head"><span class="ph-num">✓</span><div>
+    <h2>Already passing · 64</h2>
+    <p>Verified against your code, the running build, <code>npm audit</code> and the live Supabase security advisor. Nothing to do; this is the evidence.</p>
+  </div></div>
+  <details class="fold"><summary>Show all 64 passing items</summary><div class="area">
+    <h4>HTTPS &amp; HSTS</h4><ul class="items">
+      <li><span class="n">#8</span><span>HSTS max-age ≥ 1 year<span class="e">max-age=63072000; includeSubDomains; preload</span></span></li>
+      <li><span class="n">#9</span><span>HSTS includeSubDomains<span class="e">set; confirm subdomains are HTTPS before F2</span></span></li>
+      <li><span class="n">#10</span><span>Exactly one HSTS header<span class="e">app only; keep Cloudflare's HSTS off (D3)</span></span></li>
+      <li><span class="n">#12</span><span>No mixed content<span class="e">no http:// references; upgrade-insecure-requests</span></span></li>
+    </ul>
+    <h4>Security headers</h4><ul class="items">
+      <li><span class="n">#17</span><span>CSP sent as a header<span class="e">per request from proxy.ts</span></span></li>
+      <li><span class="n">#18</span><span>No unsafe-inline / unsafe-eval in script-src<span class="e">nonce + strict-dynamic</span></span></li>
+      <li><span class="n">#19</span><span>object-src 'none'</span></li>
+      <li><span class="n">#20</span><span>base-uri 'self'</span></li>
+      <li><span class="n">#21</span><span>form-action 'self'</span></li>
+      <li><span class="n">#22</span><span>frame-ancestors 'none'</span></li>
+      <li><span class="n">#23</span><span>upgrade-insecure-requests</span></li>
+      <li><span class="n">#24</span><span>CSP Evaluator: no high-severity<span class="e">only style-src 'unsafe-inline' (styles, not scripts)</span></span></li>
+      <li><span class="n">#26</span><span>X-Frame-Options: DENY</span></li>
+      <li><span class="n">#27</span><span>X-Content-Type-Options: nosniff</span></li>
+      <li><span class="n">#28</span><span>Referrer-Policy strict-origin-when-cross-origin</span></li>
+      <li><span class="n">#29</span><span>Permissions-Policy blocks unused features</span></li>
+      <li><span class="n">#30</span><span>Cross-Origin-Opener-Policy: same-origin</span></li>
+      <li><span class="n">#33</span><span>No Server / X-Powered-By<span class="e">poweredByHeader: false</span></span></li>
+      <li><span class="n">#34</span><span>No deprecated headers</span></li>
+      <li><span class="n">#35</span><span>Headers on every route<span class="e">on Workers, assets need public/_headers (B5)</span></span></li>
+      <li><span class="n">#36</span><span>Correct Content-Type + charset</span></li>
+    </ul>
+    <h4>Cookies &amp; caching</h4><ul class="items">
+      <li><span class="n">#38</span><span>Cookies inventoried<span class="e">only the Supabase auth cookie</span></span></li>
+      <li><span class="n">#39</span><span>Secure on every cookie</span></li>
+      <li><span class="n">#40</span><span>HttpOnly</span></li>
+      <li><span class="n">#41</span><span>SameSite set explicitly<span class="e">Lax</span></span></li>
+      <li><span class="n">#43</span><span>Short sessions, invalidated server-side</span></li>
+      <li><span class="n">#44</span><span>No non-essential cookies<span class="e">no analytics</span></span></li>
+      <li><span class="n">#45</span><span>Immutable cache on fingerprinted assets<span class="e">kept on Workers via public/_headers</span></span></li>
+      <li><span class="n">#46</span><span>HTML not cached<span class="e">no-store</span></span></li>
+      <li><span class="n">#47</span><span>Admin responses no-store</span></li>
+      <li><span class="n">#48</span><span>Cache-deception path doesn't serve the page<span class="e">/admin/x.css → 307</span></span></li>
+    </ul>
+    <h4>DDoS &amp; abuse</h4><ul class="items">
+      <li><span class="n">#51</span><span>Edge DDoS mitigation<span class="e">Cloudflare, unmetered on Free</span></span></li>
+      <li><span class="n">#54</span><span>App-level rate limits<span class="e">login, MFA, enrolment</span></span></li>
+      <li><span class="n">#63</span><span>Large media from the CDN<span class="e">images and .glb are static assets</span></span></li>
+    </ul>
+    <h4>Supply chain</h4><ul class="items">
+      <li><span class="n">#80</span><span>Third-party code inventoried<span class="e">no external scripts</span></span></li>
+      <li><span class="n">#81</span><span>Fonts and JS self-hosted<span class="e">@fontsource</span></span></li>
+      <li><span class="n">#82</span><span>CDN JS pinned + SRI<span class="e">no CDN JS, so SRI isn't needed</span></span></li>
+      <li><span class="n">#83</span><span>No hijacked CDNs</span></li>
+      <li><span class="n">#84</span><span>Lockfile committed<span class="e">package-lock.json; npm ci in CI (B4)</span></span></li>
+      <li><span class="n">#85</span><span>npm audit clean<span class="e">fixed: Next 16.4.3, zod 4.6.7, sharp, source-map-js → 0 vulnerabilities</span></span></li>
+      <li><span class="n">#87</span><span>Release-age cooldown<span class="e">fixed: .npmrc min-release-age=3</span></span></li>
+      <li><span class="n">#88</span><span>Install scripts gated<span class="e">npm 11.20 asks before running them</span></span></li>
+      <li><span class="n">#89</span><span>No unused or typosquatted dependencies</span></li>
+      <li><span class="n">#90</span><span>Framework on its latest patch<span class="e">fixed: 16.3.5 had a critical advisory → 16.4.3</span></span></li>
+    </ul>
+    <h4>Backend &amp; secrets</h4><ul class="items">
+      <li><span class="n">#96</span><span>Server-side validation<span class="e">zod on every server action</span></span></li>
+      <li><span class="n">#99</span><span>Generic production errors</span></li>
+      <li><span class="n">#100</span><span>CSRF protection<span class="e">Server Actions origin check + SameSite</span></span></li>
+      <li><span class="n">#101</span><span>No permissive CORS<span class="e">no API routes</span></span></li>
+      <li><span class="n">#102</span><span>Admin MFA + server-side authorisation<span class="e">TOTP AAL2 + requireAdmin</span></span></li>
+      <li><span class="n">#103</span><span>Supabase RLS on every table<span class="e">5/5 tables; live advisor: 0 findings</span></span></li>
+      <li><span class="n">#104</span><span>service_role key never in the browser<span class="e">0 occurrences in the built bundle</span></span></li>
+      <li><span class="n">#106</span><span>No secrets in NEXT_PUBLIC_*</span></li>
+      <li><span class="n">#107</span><span>.env files gitignored</span></li>
+      <li><span class="n">#108</span><span>/.git, /.env, /.DS_Store return 404</span></li>
+      <li><span class="n">#109</span><span>No production source maps<span class="e">Next default</span></span></li>
+      <li><span class="n">#111</span><span>No debug or test routes</span></li>
+      <li><span class="n">#112</span><span>Error pages leak nothing</span></li>
+      <li><span class="n">#114</span><span>No exposed secret needs rotating</span></li>
+      <li><span class="n">#115</span><span>Logs carry no personal data</span></li>
+    </ul>
+    <h4>Privacy</h4><ul class="items">
+      <li><span class="n">#123</span><span>No home address or phone<span class="e">the vCard deliberately omits a phone number</span></span></li>
+      <li><span class="n">#124</span><span>No GPS metadata in images</span></li>
+      <li><span class="n">#125</span><span>Resume metadata clean<span class="e">Author is your name, nothing else</span></span></li>
+      <li><span class="n">#127</span><span>No tracking analytics</span></li>
+      <li><span class="n">#129</span><span>robots.txt hides nothing sensitive<span class="e">/admin and /login are listed, but both require login</span></span></li>
+    </ul>
+  </div></details>
+</section>
+
+<!-- ============================ N/A ============================ -->
+<section class="phase p-na" id="na">
+  <div class="ph-head"><span class="ph-num">–</span><div>
+    <h2>Not applicable · 18</h2>
+    <p>Checkpoints for setups you don't have: a VPS, a contact-form backend, uploads, Firebase, embeds.</p>
+  </div></div>
+  <details class="fold"><summary>Show all 18 and why</summary><div class="area"><ul class="items">
+    <li><span class="n">#4</span><span>Cipher suites<span class="e">no VPS; Cloudflare manages TLS</span></span></li>
+    <li><span class="n">#15</span><span>OCSP stapling<span class="e">no VPS</span></span></li>
+    <li><span class="n">#32</span><span>COEP<span class="e">deliberately left off; it would break nothing today but adds no value</span></span></li>
+    <li><span class="n">#56</span><span>CAPTCHA on forms<span class="e">contact is mailto + vCard, with no server form</span></span></li>
+    <li><span class="n">#57</span><span>CAPTCHA scope and secret<span class="e">no form</span></span></li>
+    <li><span class="n">#58</span><span>Honeypot field<span class="e">no form</span></span></li>
+    <li><span class="n">#60</span><span>Origin firewall<span class="e">Workers have no origin server</span></span></li>
+    <li><span class="n">#61</span><span>Authenticated Origin Pulls<span class="e">no origin</span></span></li>
+    <li><span class="n">#62</span><span>Origin IP leaks<span class="e">no origin IP</span></span></li>
+    <li><span class="n">#72</span><span>GitHub Pages domain verification<span class="e">hosting on Workers, not Pages</span></span></li>
+    <li><span class="n">#94</span><span>Embed privacy<span class="e">no iframes</span></span></li>
+    <li><span class="n">#95</span><span>Template trackers<span class="e">built from scratch</span></span></li>
+    <li><span class="n">#97</span><span>Escaping in notification email<span class="e">the site sends no email</span></span></li>
+    <li><span class="n">#98</span><span>Email header injection<span class="e">no email</span></span></li>
+    <li><span class="n">#105</span><span>Firebase rules<span class="e">no Firebase</span></span></li>
+    <li><span class="n">#110</span><span>Directory listing<span class="e">no VPS</span></span></li>
+    <li><span class="n">#113</span><span>Upload handling<span class="e">no uploads</span></span></li>
+    <li><span class="n">#126</span><span>Privacy page<span class="e">collects nothing; add one if you ever add analytics or a form</span></span></li>
+  </ul></div></details>
+</section>
+
+<footer>
+  <h4>Where this guidance comes from</h4>
+  <ul>
+    <li><b>h4cker</b> (cloud &amp; DevSecOps): MFA as a mandatory baseline, the shared-responsibility split, least-privilege IAM, logging and monitoring on, rate limiting, and periodic re-assessment. These shaped B1, B3, B5's logging, D6 and the ③ stage.</li>
+    <li><b>secret-knowledge</b>: KeePassXC and Bitwarden (B1); SSL Labs, testssl.sh, MDN Observatory, securityheaders.com and the DNSSEC debugger (D4, F1); the Mozilla web-security and SSL-config guidelines behind the header baseline.</li>
+    <li><b>Adapter facts</b>: the OpenNext Cloudflare docs and release notes (1.20.3 added <code>proxy.ts</code> support; Node middleware caveats), checked 2026-10-28.</li>
+  </ul>
+  <p style="margin-top:10px">Tick boxes save in this browser only. Checklist item numbers match the 134-point checklist.</p>
+</footer>
+</main>
+
+<script>
+const STORE="portfolio-sec-status-v3";
+let S={done:{}};
+try{const r=localStorage.getItem(STORE);if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(S));}catch(e){}}
+
+const tasks=[...document.querySelectorAll("article.task")];
+tasks.forEach(t=>{
+  const id=t.dataset.task, cb=t.querySelector(".cb");
+  cb.id="cb-"+id;
+  if(S.done[id]){cb.checked=true;t.classList.add("done");}
+  cb.addEventListener("change",()=>{
+    if(cb.checked)S.done[id]=1;else delete S.done[id];
+    t.classList.toggle("done",cb.checked);save();update();
+  });
+});
+
+function update(){
+  let all=0,allDone=0;
+  document.querySelectorAll("section.phase[data-phase]").forEach(sec=>{
+    const ts=[...sec.querySelectorAll("article.task")];
+    const d=ts.filter(t=>t.querySelector(".cb").checked).length;
+    all+=ts.length;allDone+=d;
+    sec.querySelector(".pd").textContent=d;
+    sec.querySelector(".pt").textContent=ts.length;
+    sec.querySelector(".ph-prog .bar>i").style.width=(ts.length?Math.round(d/ts.length*100):0)+"%";
+    const c=document.querySelector(`[data-count="${sec.dataset.phase}"]`);
+    if(c)c.textContent=`${d}/${ts.length}`;
+  });
+  document.getElementById("ov-bar").style.width=(all?Math.round(allDone/all*100):0)+"%";
+  document.getElementById("ov-txt").textContent=`${allDone} / ${all} tasks`;
+}
+update();
+
+// Expand / collapse all drawers in a section.
+document.querySelectorAll("[data-toggle]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const sec=document.getElementById(btn.dataset.toggle);
+    const ds=[...sec.querySelectorAll("details.how")];
+    const open=!ds.every(d=>d.open);
+    ds.forEach(d=>d.open=open);
+    btn.textContent=open?"Collapse all":"Expand all";
+  });
+});
+
+// Copy buttons on every code block.
+document.querySelectorAll(".codewrap").forEach(w=>{
+  const pre=w.querySelector("pre");
+  const b=document.createElement("button");
+  b.className="copy";b.type="button";b.textContent="Copy";
+  if(w.querySelector(".fname"))b.style.top="22px";
+  b.addEventListener("click",async()=>{
+    const text=pre.innerText;
+    try{await navigator.clipboard.writeText(text);b.textContent="Copied";}
+    catch(e){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Selected";}
+    setTimeout(()=>b.textContent="Copy",1600);
+  });
+  w.appendChild(b);
+});
+
+// Open the section named in the link (#before, #deploy, #after, #passing, #na).
+const h=(location.hash||"").slice(1);
+if(h){const el=document.getElementById(h);if(el){el.querySelectorAll("details.fold").forEach(d=>d.open=true);el.scrollIntoView();}}
+
+const tkey="portfolio-sec-theme";
+try{const t=localStorage.getItem(tkey);if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}
+document.getElementById("theme").addEventListener("click",()=>{
+  const cur=document.documentElement.getAttribute("data-theme");
+  const sysDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches;
+  const next=cur?(cur==="dark"?"light":"dark"):(sysDark?"light":"dark");
+  document.documentElement.setAttribute("data-theme",next);
+  try{localStorage.setItem(tkey,next);}catch(e){}
+});
+</script>
+
+</body></html>
