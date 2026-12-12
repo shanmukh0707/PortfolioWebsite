@@ -1,0 +1,7 @@
+/* Cormorant Infant (SIL OFL 1.1), the reference site's Latin face, for display and labels; Inter (already shipped) for
+   reading; IBM Plex Mono only for the loader's counter. */
+@import "@fontsource/cormorant-infant/latin-500.css";
+@import "@fontsource/cormorant-infant/latin-600.css";
+@import "@fontsource/cormorant-infant/latin-700.css";
+@import "@fontsource/cormorant-infant/latin-500-italic.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";

@@ -1,0 +1,11 @@
+#!/bin/sh
+# Blocks any commit whose staged changes contain a secret (rules and allowlists: .gitleaks.toml).
+# This is `gitleaks protect --staged` in current gitleaks syntax. It's turned on by
+# `git config core.hooksPath .githooks`, which `npm install` runs through the "prepare" script.
+# Bypass only knowingly (git commit --no-verify), and then rotate whatever you committed.
+PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "pre-commit: gitleaks isn't installed (brew install gitleaks), so nothing was committed." >&2
+  exit 1
+fi
+exec gitleaks git --pre-commit --staged --redact --verbose --no-banner

@@ -1,0 +1,1560 @@
+/* ==========================================================================================================
+   Home, section by section after nues-exorcist.com: the layered key-visual hero, the introduction (a word that becomes
+   a window), the character-style work scenes on flat fields, the story-style security passages, the attack surface in
+   a corner-marked frame, the cast-style experience credits and the closing block.
+   ========================================================================================================== */
+
+/* ---------- hero: layers that part with the pointer and the scroll ---------- */
+
+.hero {
+  --mx: 0;
+  --my: 0;
+  --s: 0;
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+}
+
+.hero-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* The ink field fills the hero behind the name; the hero is the only place it draws. */
+.hero-ink-layer {
+  transform: translate3d(0, calc(var(--s) * 120px), 0);
+}
+
+.hero-ink {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-name-layer {
+  display: grid;
+  align-content: center;
+  padding: 0 var(--pad);
+  transform: translate3d(calc(var(--mx) * 16px), calc(var(--my) * 10px - var(--s) * 90px), 0);
+}
+
+.hero-name {
+  margin: 0;
+  font: 600 clamp(64px, 13.4vw, 216px) / 0.86 var(--f-display);
+  letter-spacing: -0.015em;
+  color: var(--fg);
+  pointer-events: auto;
+}
+
+.hero-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.hero-line:nth-child(2) {
+  padding-left: 0.55em;
+}
+
+.hero-line > span {
+  display: block;
+  transition: transform 1200ms var(--ease-out);
+  transition-delay: calc(240ms + var(--i, 0) * 140ms);
+}
+
+/* Entrances wait for the loader. Without script nothing is hidden. */
+html[data-reveal-ready] .hero:not([data-shown]) .hero-line > span {
+  transform: translateY(105%);
+}
+
+.hero-catch,
+.hero-foot,
+.hero-cue {
+  transition: opacity 900ms ease 900ms;
+}
+
+html[data-reveal-ready] .hero:not([data-shown]) :is(.hero-catch, .hero-foot, .hero-cue) {
+  opacity: 0;
+}
+
+.hero-catch {
+  position: absolute;
+  top: 50%;
+  right: calc(var(--pad) + 40px);
+  margin: 0;
+  writing-mode: vertical-rl;
+  translate: 0 -50%;
+  font: italic 500 clamp(26px, 3.2vw, 50px) / 1 var(--f-display);
+  letter-spacing: 0.06em;
+  color: var(--fg);
+}
+
+.hero-foot {
+  position: absolute;
+  left: var(--pad);
+  bottom: clamp(64px, 9vh, 96px);
+  display: grid;
+  gap: 18px;
+  max-width: 44ch;
+}
+
+.hero-intro {
+  margin: 0;
+  font: 500 clamp(20px, 1.9vw, 28px) / 1.3 var(--f-display);
+  color: var(--fg);
+}
+
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hero-cue {
+  position: absolute;
+  right: 50%;
+  bottom: 18px;
+  translate: 50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  margin: 0;
+  font: 600 11px / 1 var(--f-display);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+  pointer-events: none;
+}
+
+.hero-cue::after {
+  content: "";
+  width: 1px;
+  height: 44px;
+  background: linear-gradient(var(--fg-3), transparent);
+  transform-origin: top;
+  animation: cue 2.4s var(--ease-in-out) infinite;
+}
+
+@keyframes cue {
+  0% {
+    transform: scaleY(0);
+  }
+  55% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 759px) {
+  .hero-catch {
+    top: 120px;
+    right: 14px;
+    translate: none;
+    font-size: 22px;
+  }
+  .hero-foot {
+    right: var(--pad);
+  }
+  .hero-cue {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-cue::after {
+    animation: none;
+  }
+}
+
+/* ---------- introduction: the monogram, then BREAK as a window onto the work ---------- */
+
+.intro {
+  position: relative;
+}
+
+.intro[data-pin] {
+  height: 420svh;
+}
+
+.intro-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.intro[data-pin] .intro-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+}
+
+.intro .mono {
+  width: clamp(170px, 20vw, 280px);
+  opacity: var(--m, 1);
+}
+
+.intro .mono-ink {
+  stroke: var(--fg);
+  stroke-dashoffset: 0;
+}
+
+.intro .mono-rule {
+  stroke: var(--red);
+  stroke-dashoffset: 0;
+}
+
+.intro-window {
+  display: block;
+  width: 100%;
+  opacity: var(--w, 1);
+}
+
+.intro-window .intro-word text {
+  font: 700 360px / 1 var(--f-display);
+  letter-spacing: -0.01em;
+  fill: #fff;
+}
+
+.intro-ground {
+  fill: var(--bone);
+}
+
+/* The settings page inside the word: real type in red on bone, drifting up slowly. */
+.intro-spec {
+  opacity: calc(1 - var(--l1, 0) * 0.55);
+  animation: spec-drift 60s linear infinite;
+}
+
+.intro-spec text {
+  font: 500 21px / 1 var(--f-mono);
+  fill: var(--red);
+  white-space: pre;
+}
+
+.intro-spec text[data-note] {
+  fill: #6d6860;
+}
+
+@keyframes spec-drift {
+  to {
+    transform: translateY(-578px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-spec {
+    animation: none;
+  }
+}
+
+.intro-line {
+  margin: 0;
+  padding-inline: var(--pad);
+  text-align: center;
+  font: 500 clamp(36px, 5.6vw, 92px) / 1.08 var(--f-display);
+  letter-spacing: -0.01em;
+  color: var(--fg);
+  text-wrap: balance;
+}
+
+/* Pinned, the line lands on the settings page. */
+.intro[data-pin] .intro-line {
+  color: #141414;
+}
+
+.intro-l1,
+.intro-l2 {
+  display: inline-block;
+}
+
+.intro-l1 {
+  opacity: var(--l1, 1);
+  transform: translateY(calc((1 - var(--l1, 1)) * 24px));
+}
+
+.intro-l2 {
+  font-style: italic;
+  color: var(--red);
+  opacity: var(--l2, 1);
+  transform: translateY(calc((1 - var(--l2, 1)) * 24px));
+}
+
+/* Pinned, the three moments share the stage. */
+.intro[data-pin] .intro-stage > * {
+  grid-area: 1 / 1;
+}
+
+.intro[data-pin] .intro-window {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.intro[data-pin] .intro-line {
+  position: relative;
+  z-index: 1;
+}
+
+/* Unpinned (phones, short windows, reduced motion): one after another. */
+.intro:not([data-pin]) .intro-stage {
+  gap: 40px;
+  padding-block: clamp(80px, 12vh, 140px);
+}
+
+.intro:not([data-pin]) .intro-window {
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
+
+/* ---------- work: character scenes on flat fields, flooding in behind a torn ink edge ---------- */
+
+.work-head {
+  position: relative;
+  padding-block: clamp(96px, 14vh, 170px) clamp(56px, 9vh, 110px);
+}
+
+/* The charcoal tears back over the settings page as the introduction ends. */
+.work-head::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 50vw);
+  bottom: calc(100% - 1px);
+  width: 100vw;
+  height: clamp(64px, 7.5vw, 118px);
+  background: var(--ink);
+  mask: url("/ink/edge.svg") center bottom / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.scenes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scene {
+  --sc-bg: #141414;
+  --sc-fg: #ece8e1;
+  --sc-fg2: rgb(236 232 225 / 0.74);
+  --sc-line: rgb(236 232 225 / 0.3);
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 680px;
+  background: var(--sc-bg);
+  color: var(--sc-fg);
+}
+
+.scene[data-field="blood"] {
+  --sc-bg: var(--blood);
+  --sc-fg: #f4efe7;
+  --sc-fg2: rgb(244 239 231 / 0.8);
+  --sc-line: rgb(244 239 231 / 0.36);
+}
+
+.scene[data-field="bone"] {
+  --sc-bg: var(--bone);
+  --sc-fg: #141414;
+  --sc-fg2: #45423c;
+  --sc-line: rgb(20 20 20 / 0.28);
+}
+
+/* The torn edge: the scene's own colour reaching up over the one before it. */
+.scene::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1px);
+  height: clamp(64px, 7.5vw, 118px);
+  background: var(--sc-bg);
+  mask: url("/ink/edge.svg") center bottom / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.scene:nth-child(even)::before {
+  transform: scaleX(-1);
+}
+
+.scene-in {
+  position: relative;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: clamp(20px, 3vh, 32px);
+  height: 100%;
+  padding: 84px calc(var(--pad) + 40px) clamp(96px, 15vh, 140px);
+  overflow: hidden;
+}
+
+.scene-ghost {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: 0;
+  translate: -50% -50%;
+  transform: translateY(calc(var(--k, 0) * 22vh));
+  font: 700 clamp(96px, 17vw, 300px) / 0.9 var(--f-display);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.2px var(--sc-line);
+  pointer-events: none;
+}
+
+/* The key frame (genga): the real screen traced into line art in the scene's own ink, marked like an animation cut.
+   The lines ink in as it rises into view. Then ink drops on the sheet in three places and bleeds outward through the
+   paper's grain, carrying the real screen in under the lines, while the camera eases back to frame. Work.tsx plays
+   it: 32 frames of public/ink/bleed.webp (scripts/ink-bleed.mjs), each blended into the next on a second copy of the
+   screen (.genga-next), so the spread is continuous; --wash is how far it has got (0 to 1). data-ink is "run" while
+   it plays and "done" once finished (straight away for reduced motion); leaving below the screen clears it. */
+.scene-shot {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: min(56vw, 860px, calc((100svh - 450px) * 1.6));
+  aspect-ratio: 2560 / 1656;
+  transform: translateY(calc(var(--k, 0) * -8vh));
+}
+
+.scene-shot[data-ink="run"] {
+  animation: genga-track 1700ms cubic-bezier(0.16, 0.84, 0.3, 1) both;
+}
+
+.scene-shot[data-ink="done"] {
+  --wash: 1;
+}
+
+.genga-color {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 6px;
+  -webkit-mask: url("/ink/bleed.webp") 0 0 / 400% 800% no-repeat;
+  mask: url("/ink/bleed.webp") 0 0 / 400% 800% no-repeat;
+  box-shadow: 0 40px 80px -36px rgb(0 0 0 / 0);
+  transition: box-shadow 700ms ease-out;
+}
+
+.genga-next {
+  pointer-events: none;
+}
+
+.scene-shot[data-ink="done"] .genga-color {
+  -webkit-mask: none;
+  mask: none;
+  box-shadow: 0 40px 80px -36px rgb(0 0 0 / 0.7);
+}
+
+/* Camera: a slight track back as the ink lands, settling on the finished frame. */
+@keyframes genga-track {
+  from {
+    scale: 1.045;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+.genga-ink {
+  position: absolute;
+  inset: 0;
+  background: var(--sc-fg);
+  -webkit-mask: var(--ink) center / 100% 100% no-repeat;
+  mask: var(--ink) center / 100% 100% no-repeat;
+  /* As the colour soaks in, the lines step back to a faint trace over it, in step with the ink. */
+  opacity: calc((0.25 + var(--r, 1) * 0.75) * (1 - var(--wash, 0) * 0.78));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-shot[data-ink] {
+    animation: none;
+  }
+  .genga-color {
+    transition: none;
+  }
+}
+
+/* Without JavaScript the frame is shown finished. */
+@media (scripting: none) {
+  .genga-color {
+    -webkit-mask: none;
+    mask: none;
+    box-shadow: 0 40px 80px -36px rgb(0 0 0 / 0.7);
+  }
+  .genga-ink {
+    opacity: 0.22;
+  }
+}
+
+/* Cut marks: the cut number, and registration crosses at the top and bottom like animation paper. */
+.genga::before,
+.genga::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  translate: -50% 0;
+  background:
+    linear-gradient(var(--sc-line), var(--sc-line)) center / 100% 1px no-repeat,
+    linear-gradient(var(--sc-line), var(--sc-line)) center / 1px 100% no-repeat;
+  border: 1px solid var(--sc-line);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.genga::before {
+  top: -34px;
+}
+
+.genga::after {
+  bottom: -34px;
+}
+
+.genga-cut {
+  position: absolute;
+  top: -30px;
+  left: 0;
+  font: 600 11px / 1 var(--f-display);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--sc-fg2);
+}
+
+.scene-plate {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  max-width: 660px;
+  text-align: center;
+}
+
+.scene-name {
+  margin: 0;
+  padding: 0 18px 10px;
+  border-bottom: 1px solid var(--sc-line);
+  font: 600 clamp(32px, 3.4vw, 52px) / 1 var(--f-display);
+}
+
+.scene-context {
+  margin: 4px 0 0;
+  font: 600 12px / 1.4 var(--f-display);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--sc-fg2);
+}
+
+.scene-line {
+  margin: 6px 0 0;
+  font: 500 clamp(19px, 1.7vw, 24px) / 1.35 var(--f-display);
+  text-wrap: balance;
+}
+
+.scene-role {
+  margin: 0;
+  max-width: 60ch;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--sc-fg2);
+  text-wrap: pretty;
+}
+
+.scene-role span {
+  margin-right: 6px;
+  font: 600 11px / 1 var(--f-display);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.scene-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.scene .m-btn,
+.scene a.m-btn {
+  border-color: var(--sc-fg);
+  background: var(--sc-fg);
+  color: var(--sc-bg);
+}
+
+.scene .m-ghost {
+  border-color: var(--sc-line);
+  color: var(--sc-fg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .scene .m-btn:hover,
+  .scene a.m-btn:hover {
+    border-color: var(--sc-fg);
+    background: transparent;
+    color: var(--sc-fg);
+  }
+  .scene .m-ghost:hover {
+    border-color: var(--sc-fg);
+  }
+}
+
+.scene-side {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--pad) - 6px);
+  margin: 0;
+  writing-mode: vertical-rl;
+  transform: translateY(-50%) rotate(180deg);
+  font: 600 12px / 1 var(--f-display);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--sc-fg2);
+}
+
+.scene-side-r {
+  left: auto;
+  right: calc(var(--pad) - 6px);
+  transform: translateY(-50%);
+}
+
+@media (max-width: 759px), (max-height: 620px) {
+  .scene {
+    position: relative;
+    height: auto;
+    min-height: 0;
+  }
+  .scene-in {
+    padding: 72px 20px 64px;
+  }
+  .scene-shot {
+    width: 100%;
+  }
+  .scene-side {
+    display: none;
+  }
+}
+
+/* ---------- security: passages in the smoke ---------- */
+
+/* Solid ground down the section (the guard bands are cut from it, so the stroke can pass behind them), easing into
+   the smoke only over its last screen. */
+.security {
+  background: linear-gradient(var(--ink) calc(100% - 70vh), transparent);
+}
+
+.security::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1px);
+  height: clamp(90px, 11vw, 170px);
+  background: var(--ink);
+  mask: url("/ink/edge.svg") center bottom / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.practices {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.practice {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  max-width: 880px;
+  margin: 0 auto;
+  padding-block: clamp(56px, 10vh, 120px);
+  text-align: center;
+}
+
+
+.practice-no {
+  margin: 0;
+  font: 600 13px / 1 var(--f-display);
+  letter-spacing: 0.24em;
+  color: var(--red-hi);
+}
+
+.practice-title {
+  margin: 0;
+  font: 500 clamp(34px, 4.4vw, 62px) / 1.05 var(--f-display);
+  text-wrap: balance;
+}
+
+.practice-attack {
+  margin: 0;
+  max-width: 34ch;
+  font: italic 500 clamp(22px, 2.3vw, 32px) / 1.35 var(--f-display);
+  color: var(--fg-2);
+  text-wrap: balance;
+}
+
+.chain ol {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chain li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.chain-dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--red-hi);
+  transform: rotate(45deg);
+  background: var(--red-hi);
+}
+
+.chain li + li::before {
+  content: "";
+  width: clamp(28px, 5vw, 64px);
+  height: 1px;
+  margin-inline: 14px 4px;
+  background: linear-gradient(var(--red-hi), var(--red-hi)) left / 100% 100% no-repeat, var(--line-strong);
+}
+
+.chain[data-parallel] li + li:not(.chain-held)::before {
+  content: "+";
+  width: auto;
+  height: auto;
+  background: none;
+  font: 500 15px / 1 var(--f-display);
+  color: var(--fg-3);
+}
+
+.chain-held {
+  font: 600 12px / 1 var(--f-display);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--red-hi);
+}
+
+.chain-held .chain-dot {
+  width: 12px;
+  height: 12px;
+}
+
+html[data-reveal-ready] .chain:not([data-in]) .chain-dot {
+  background: transparent;
+  border-color: var(--line-strong);
+}
+
+html[data-reveal-ready] .chain:not([data-in]) li + li::before {
+  background-size: 0% 100%, 100% 100%;
+}
+
+html[data-reveal-ready] .chain[data-in] .chain-dot {
+  animation: chain-dot 320ms ease both;
+  animation-delay: calc(var(--i, 0) * 520ms + 200ms);
+}
+
+html[data-reveal-ready] .chain[data-in] li + li::before {
+  animation: chain-line 380ms var(--ease-in-out) both;
+  animation-delay: calc(var(--i, 1) * 520ms - 220ms);
+}
+
+@keyframes chain-dot {
+  from {
+    background: transparent;
+    border-color: var(--line-strong);
+  }
+}
+
+@keyframes chain-line {
+  from {
+    background-size: 0% 100%, 100% 100%;
+  }
+}
+
+@media (max-width: 639px) {
+  .chain ol {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+  }
+  .chain li {
+    white-space: normal;
+  }
+  .chain li + li::before {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-reveal-ready] .chain[data-in] .chain-dot,
+  html[data-reveal-ready] .chain[data-in] li + li::before {
+    animation: none;
+  }
+}
+
+.practice-result {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+
+.practice-outcome {
+  margin: 0;
+  font: 600 clamp(20px, 1.8vw, 26px) / 1.3 var(--f-display);
+  letter-spacing: 0.02em;
+}
+
+.practice-detail {
+  margin: 0;
+  max-width: 56ch;
+  color: var(--fg-2);
+  text-wrap: pretty;
+}
+
+/* ---------- attack surface: the map in a frame marked at its corners ---------- */
+
+.surface-map {
+  --c: var(--red-hi);
+  padding: clamp(24px, 4vw, 48px);
+  background:
+    linear-gradient(var(--c), var(--c)) top left / 34px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) top left / 1px 34px no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / 34px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / 1px 34px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / 34px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / 1px 34px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / 34px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / 1px 34px no-repeat;
+}
+
+/* ---------- experience: credits ---------- */
+
+.credits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: clamp(40px, 6vh, 64px) 32px;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.credit {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 6px;
+}
+
+.credit-role {
+  margin: 0;
+  font: 600 12px / 1.45 var(--f-display);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+
+.credit-name {
+  margin: 0;
+  font: 500 clamp(26px, 2.3vw, 34px) / 1.1 var(--f-display);
+  text-wrap: balance;
+}
+
+.credit-when {
+  margin: 0;
+  font-size: 14px;
+  color: var(--fg-3);
+}
+
+.credit-btn {
+  margin-top: 8px;
+  min-height: 34px;
+  padding: 0 18px;
+  border: 1px solid var(--line-strong);
+  background: none;
+  color: var(--fg-2);
+  font: 600 11px / 1 var(--f-display);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 180ms ease, color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .credit-btn:hover {
+    border-color: var(--red-hi);
+    color: var(--fg);
+  }
+}
+
+.sheet {
+  margin: auto;
+  width: min(720px, 100% - 32px);
+  max-height: min(86svh, 900px);
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  background: var(--ink-1);
+  color: var(--fg);
+  overscroll-behavior: contain;
+}
+
+.sheet[open] {
+  animation: sheet-in 420ms var(--ease-out) both;
+}
+
+.sheet::backdrop {
+  background: rgb(0 0 0 / 0.72);
+  backdrop-filter: blur(6px);
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+.sheet-in {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  padding: clamp(28px, 5vw, 56px);
+}
+
+.sheet-title {
+  margin: 0;
+  font: 500 clamp(32px, 4vw, 48px) / 1.05 var(--f-display);
+}
+
+.sheet-meta {
+  margin: 0;
+  color: var(--fg-2);
+}
+
+.sheet-quote {
+  margin: 0;
+  font: italic 500 clamp(22px, 2.4vw, 30px) / 1.3 var(--f-display);
+}
+
+.sheet-text {
+  margin: 0;
+  color: var(--fg-2);
+  text-wrap: pretty;
+}
+
+.sheet-close {
+  margin-top: 8px;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 1px solid var(--line-strong);
+  background: none;
+  color: var(--fg);
+  font: 600 12px / 1 var(--f-display);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet[open] {
+    animation: none;
+  }
+}
+
+/* ---------- the close: a blood-red scene with a marquee, a stamp and leaning buttons ---------- */
+
+.contact-sec {
+  position: relative;
+  padding-block: clamp(120px, 18vh, 200px) clamp(72px, 12vh, 140px);
+  overflow: clip;
+  background: var(--blood);
+  color: #f4efe7;
+}
+
+.contact-sec::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 1px;
+  height: clamp(64px, 7.5vw, 118px);
+  translate: 0 -100%;
+  background: var(--blood);
+  mask: url("/ink/edge.svg") center bottom / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.contact-sec,
+.contact-top {
+  overflow: visible;
+}
+
+.close-scene {
+  position: relative;
+}
+
+.close-marquee {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  translate: 0 -50%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.close-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+
+.close-track > span {
+  flex: none;
+  white-space: nowrap;
+  font: 700 clamp(110px, 17vw, 280px) / 1 var(--f-display);
+  letter-spacing: -0.01em;
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgb(244 239 231 / 0.22);
+}
+
+.close-track em {
+  font-style: normal;
+  -webkit-text-stroke-color: rgb(244 239 231 / 0.4);
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .close-track {
+    animation: none;
+  }
+}
+
+.close {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.close .m-label {
+  color: rgb(244 239 231 / 0.8);
+}
+
+.close .m-rule {
+  background: #f4efe7;
+}
+
+.close .m-sub {
+  color: rgb(244 239 231 / 0.82);
+}
+
+.close-title {
+  margin: 0;
+  max-width: 16ch;
+  font: 500 clamp(44px, 7vw, 112px) / 1 var(--f-display);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* The address: its underline inks across on hover. */
+.close-mail {
+  position: relative;
+  max-width: 100%;
+  padding-bottom: 8px;
+  font: 500 clamp(26px, 4.6vw, 68px) / 1.1 var(--f-display);
+  color: #f4efe7;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  background: linear-gradient(#f4efe7, #f4efe7) left bottom / 100% 1px no-repeat;
+}
+
+.close-mail::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 4px;
+  background: #f4efe7;
+  clip-path: polygon(0 50%, 2% 0, 98% 15%, 100% 50%, 98% 85%, 2% 100%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 700ms var(--ease-in-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .close-mail:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+.close-copy-row {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.close-copy,
+.wide {
+  translate: var(--tx, 0) var(--ty, 0);
+  transition: translate 420ms var(--ease-out), background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+}
+
+.close-copy {
+  min-height: 46px;
+  padding: 0 24px;
+  border: 1px solid rgb(244 239 231 / 0.5);
+  background: none;
+  color: #f4efe7;
+  font: 600 12px / 1 var(--f-display);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* The seal: stamped beside the button when the address is copied. */
+.seal {
+  position: absolute;
+  left: calc(100% + 18px);
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border: 2px solid #f4efe7;
+  border-radius: 50%;
+  outline: 1px solid rgb(244 239 231 / 0.7);
+  outline-offset: -8px;
+  color: #f4efe7;
+  font: 700 12px / 1 var(--f-display);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  translate: 0 -50%;
+  rotate: -14deg;
+  animation: seal 2600ms var(--ease-out) both;
+  pointer-events: none;
+}
+
+@keyframes seal {
+  0% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+  12% {
+    opacity: 1;
+    transform: scale(0.94);
+  }
+  18% {
+    transform: scale(1);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.close-said {
+  min-height: 1.4em;
+  margin: 0;
+  font-size: 14px;
+  color: rgb(244 239 231 / 0.85);
+}
+
+.close-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  width: min(100%, 920px);
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 68px;
+  border: 1px solid rgb(244 239 231 / 0.45);
+  background: rgb(18 18 18 / 0.12);
+  font: 600 13px / 1 var(--f-display);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: #f4efe7;
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wide:hover,
+  .close-copy:hover {
+    border-color: #f4efe7;
+    background: #f4efe7;
+    color: var(--blood);
+  }
+}
+
+@media (max-width: 559px) {
+  .seal {
+    left: 50%;
+    top: calc(100% + 10px);
+    translate: -50% 0;
+  }
+}
+
+/* The SC monogram's pen strokes (shared paths with the old loader), drawn on by the intro's scroll. */
+.mono {
+  display: block;
+  height: auto;
+  overflow: visible;
+}
+
+.mono-ink,
+.mono-rule {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+}
+
+.mono-ink {
+  stroke-width: 5;
+}
+
+.mono-rule {
+  stroke-width: 4;
+}
+
+/* ---------- security: a timeline in brush strokes, one stroke per attack ---------- */
+
+.dry {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dry-attack {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: clamp(56px, 9vh, 96px) var(--pad) clamp(28px, 4vh, 48px);
+}
+
+.dry-attack + .dry-attack::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(700px, 100% - 2 * var(--pad));
+  height: 1px;
+  translate: -50% 0;
+  background: rgb(var(--fg-rgb) / 0.12);
+}
+
+/* One column: the stroke runs down its left edge (the spine), the words sit beside it. */
+.dry-col {
+  --spine: 34px;
+  --ink-w: 68px;
+  --text: 96px;
+  --row: clamp(118px, 16vh, 150px);
+  width: min(700px, 100%);
+}
+
+.dry-head {
+  display: grid;
+  grid-template-columns: var(--text) minmax(0, 1fr);
+  align-items: end;
+  margin-bottom: clamp(18px, 3vh, 28px);
+}
+
+/* The attack's number stands over the point where its stroke will land. */
+.dry-num {
+  width: calc(var(--spine) * 2);
+  text-align: center;
+  font: 600 clamp(30px, 3vw, 42px) / 1 var(--f-display);
+  color: transparent;
+  -webkit-text-stroke: 1px var(--red-hi);
+}
+
+.dry-no {
+  margin: 0 0 6px;
+  font: 600 11px / 1 var(--f-display);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+
+.dry-title {
+  margin: 0;
+  font: 500 clamp(24px, 2.4vw, 34px) / 1.1 var(--f-display);
+  text-wrap: balance;
+}
+
+.dry-track {
+  position: relative;
+}
+
+.dry-ink {
+  position: absolute;
+  top: 0;
+  left: calc(var(--spine) - var(--ink-w) / 2);
+  z-index: 0;
+  width: var(--ink-w);
+  height: 0;
+  pointer-events: none;
+}
+
+/* Drawn down to the reading line as you scroll, with a soft wet tip. */
+.dry[data-live] .dry-ink {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--tip, -80px) - 50px), transparent var(--tip, -80px));
+  mask-image: linear-gradient(to bottom, #000 calc(var(--tip, -80px) - 50px), transparent var(--tip, -80px));
+}
+
+/* The first stop: the attack itself, where the brush lands. Fewer guards give the stroke a longer first stretch. */
+.dry-start {
+  min-height: calc(var(--row) * (1 + (3 - min(var(--g, 3), 3)) * 0.4));
+  max-width: calc(var(--text) + 38ch);
+  margin: 0;
+  padding: 2px 0 0 var(--text);
+  font: italic 500 clamp(17px, 1.4vw, 20px) / 1.45 var(--f-display);
+  text-wrap: pretty;
+}
+
+.dry-tag {
+  display: block;
+  margin-bottom: 8px;
+  font: normal 600 11px / 1 var(--f-display);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--red-hi);
+}
+
+.dry-guards {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A guard: a tick across the stroke at the top of its stop, its name on the same line beside the spine. */
+.dry-guard {
+  position: relative;
+  min-height: var(--row);
+  padding-left: var(--text);
+}
+
+/* Number and name share one baseline, centred on the tick. */
+.dry-guard-label {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  translate: 0 -50%;
+}
+
+.dry-guard::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(var(--spine) - 24px);
+  z-index: 1;
+  width: 48px;
+  height: 1.5px;
+  background: rgb(var(--fg-rgb) / 0.55);
+  transition: background-color 300ms ease;
+}
+
+/* The hit: the tick turns red and a red line runs out from the stroke to the guard's name. */
+.dry-guard::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(var(--spine) + 24px);
+  width: calc(var(--text) - var(--spine) - 36px);
+  height: 1.5px;
+  background: var(--red-hi);
+  transform-origin: 0 50%;
+  scale: 0 1;
+  transition: scale 460ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dry-guard[data-hit]::before {
+  background: var(--red-hi);
+}
+
+.dry-guard[data-hit]::after {
+  scale: 1 1;
+}
+
+.dry-guard-no {
+  font: 600 11px / 1 var(--f-display);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+  transition: color 300ms ease;
+}
+
+.dry-guard[data-hit] .dry-guard-no {
+  color: var(--red-hi);
+}
+
+.dry-guard-names {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  font: 600 clamp(18px, 1.5vw, 21px) / 1.2 var(--f-display);
+}
+
+.dry-guard-names span + span::before {
+  content: "+ ";
+  font-weight: 400;
+  color: var(--red-hi);
+}
+
+.dry[data-live] .dry-guard[data-hit] .dry-guard-label {
+  animation: dry-knock 520ms cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+@keyframes dry-knock {
+  30% {
+    transform: translateX(6px);
+  }
+}
+
+/* The last stop: what the attack was after. The stroke runs dry just above it; then the seal comes down on the spine. */
+.dry-held {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--text) minmax(0, 1fr);
+  align-items: start;
+}
+
+.dry-seal {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  aspect-ratio: 1;
+  margin-left: calc(var(--spine) - 28px);
+  border: 2.5px solid var(--red-hi);
+  border-radius: 4px;
+  background: rgb(168 18 29 / 0.1);
+  color: var(--red-hi);
+  font: 700 11px / 1 var(--f-display);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  rotate: -8deg;
+}
+
+.dry-seal span {
+  padding-left: 0.24em;
+}
+
+.dry-held-in {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+
+.dry-asset {
+  margin: 0;
+  font: 600 clamp(20px, 1.8vw, 26px) / 1.15 var(--f-display);
+}
+
+.dry-asset-label {
+  display: block;
+  margin-bottom: 6px;
+  font: 600 11px / 1 var(--f-display);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+
+.dry-result {
+  margin: 6px 0 0;
+  font: italic 500 clamp(17px, 1.4vw, 20px) / 1.35 var(--f-display);
+}
+
+.dry-detail {
+  max-width: 54ch;
+  margin: 0;
+  font-size: 15px;
+  color: var(--fg-2);
+  text-wrap: pretty;
+}
+
+/* Live: the seal is stamped and the verdict appears only once the ink has run out, and lift off again going back up. */
+.dry[data-live] .dry-seal {
+  transition:
+    opacity 220ms ease-out,
+    scale 460ms cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+.dry[data-live] .dry-attack:not([data-held]) .dry-seal {
+  opacity: 0;
+  scale: 1.8;
+}
+
+.dry[data-live] .dry-held-in > :not(.dry-asset) {
+  transition:
+    opacity 500ms ease 160ms,
+    translate 500ms ease 160ms;
+}
+
+.dry[data-live] .dry-attack:not([data-held]) .dry-held-in > :not(.dry-asset) {
+  opacity: 0;
+  translate: 0 10px;
+}
+
+@media (max-width: 599px) {
+  .dry-col {
+    --spine: 22px;
+    --ink-w: 44px;
+    --text: 60px;
+    --row: 128px;
+  }
+  .dry-seal {
+    width: 44px;
+    margin-left: calc(var(--spine) - 22px);
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dry-guard::after,
+  .dry-guard::before,
+  .dry-guard-no {
+    transition: none;
+  }
+}

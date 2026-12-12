@@ -4,6 +4,7 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # Matches .npmrc: brand-new releases wait 3 days.
     cooldown:
       default-days: 3
     groups:

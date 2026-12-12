@@ -1,0 +1,45 @@
+{
+  "method": "Built-in image_gen tool; selected source PNGs saved beside this file. Final assets are encoded by photography.mjs. No Forge photography or font files were copied.",
+  "assets": [
+    {
+      "file": "hero-oxblood.png",
+      "use": "Current desktop hero",
+      "prompt": "Front-facing three-device studio lineup. An oxblood laptop between two graphite phones on a dry graphite floor. Keep all hardware below the top 44% for the centered two-line headline. Neutral edge lighting and restrained burgundy bounce. No logos, screens, or writing."
+    },
+    {
+      "file": "hero-oxblood-mobile.png",
+      "use": "Current portrait hero",
+      "prompt": "Reframe the same oxblood laptop and a graphite phone for 9:16. Keep the top of the frame dark and open for typography. Match the dry floor, clean edge highlights, and burgundy lighting."
+    },
+    {
+      "file": "hero.png",
+      "use": "Desktop hero",
+      "prompt": "Recompose the three realistic graphite devices lower in a wide 16:9 studio photograph. Upper 44% nearly empty neutral black for a two-line heading. Laptop centered from x31% to69%, y44% to78%; phones flank it. Wet black concrete below; seamless charcoal studio, faint burgundy reflection. Real metal and black glass, clean luxury automotive campaign photography. No mountains, text, logos, people or noise."
+    },
+    {
+      "file": "hero-mobile.png",
+      "use": "Portrait hero",
+      "prompt": "Reframe the same graphite laptop and two phones into a vertical 9:16 photograph. Group devices in the lower half; top46% empty dark studio atmosphere for typography. Fully visible central laptop with phones close to either side. Wet concrete floor, soft neutral rim lighting and restrained burgundy at horizon. Screens black; no text, logos, mountains or people."
+    },
+    {
+      "file": "manifesto.png",
+      "use": "Expanding approach photograph",
+      "prompt": "Premium grazing-angle macro photograph of a graphite laptop keyboard, precision-machined speaker grille and polished aluminum edge. Wide16:9, strong diagonal material lines, sharp foreground and shallow depth of field. Dark charcoal studio, neutral softbox and trace of warm red deep in the background. Clean real material detail. No text, logos, people, grain or neon."
+    },
+    {
+      "file": "rear.png",
+      "use": "Footer photograph",
+      "prompt": "Reverse angle of the same open graphite laptop and two black phones, viewed from behind on wet black concrete. Wide16:9, devices in lower half with neutral black negative space above. Seamless studio, faint oxblood reflected light, clean realistic metal and glass. No branding, people, lettering, mountains or grain."
+    },
+    {
+      "file": "cipher.png",
+      "use": "Cryptography practice and statement detail",
+      "prompt": "Premium square macro photograph of a mechanical cipher cylinder lying diagonally on graphite stone. Narrow rotating gunmetal and brushed aluminum disks around a steel spindle, engraved with individual alphabet characters and index marks. Fine machining, neutral softbox highlights, restrained burgundy reflection and deep charcoal shadows. Clean cinematic product photography, no UI, heading, human, watermark, logos or neon."
+    },
+    {
+      "file": "chip.png",
+      "use": "System hardening practice detail",
+      "prompt": "Premium square cinematic macro photograph of an unbranded black semiconductor package on a graphite circuit board, surrounded by fine copper traces and soldered components with a metal shield at one corner. Shallow oblique camera, luxury technology craftsmanship, silver bevels, dark charcoal and restrained burgundy. Clean sharp material detail. No legible text, UI, logos, padlock symbol, fake glowing data, neon, grain or watermark."
+    }
+  ]
+}

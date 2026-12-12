@@ -1,0 +1,12 @@
+{
+  "name": "portfolio-studio-renders",
+  "private": true,
+  "type": "module",
+  "description": "Offline studio renders for the site (never shipped to visitors). See README.md.",
+  "dependencies": {
+    "sharp": "^0.35.5",
+    "three": "0.186.0",
+    "three-gpu-pathtracer": "0.0.27",
+    "three-mesh-bvh": "^0.9.15"
+  }
+}

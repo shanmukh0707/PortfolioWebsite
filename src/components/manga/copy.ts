@@ -1,0 +1,107 @@
+/**
+ * Every connective line the site adds, in one place. Facts (projects, roles, settings) come from the database; these
+ * are titles, labels and the attack scenarios around them. Edit freely.
+ */
+export const copy = {
+  gate: { loading: "Loading", skip: "Skip" },
+  hero: { work: "See the work", resume: "Résumé", scroll: "Scroll" },
+  intro: { build: "I build products…", brk: "and then try to break them." },
+  /** Home sections in page order: the island names the one you're reading, the menu links them. */
+  chapters: [
+    { id: "top", no: 0, label: "Introduction" },
+    { id: "work", no: 1, label: "Work" },
+    { id: "security", no: 2, label: "Security" },
+    { id: "surface", no: 3, label: "Attack surface" },
+    { id: "experience", no: 4, label: "Experience" },
+    { id: "contact", no: 5, label: "Contact" },
+  ],
+  menu: {
+    open: "Open the road map",
+    close: "Close the road map",
+    title: "Road map",
+    here: "You are here",
+    visited: "visited",
+    specs: "Tech specs",
+    contact: "Write to me",
+    home: "Home",
+  },
+  work: {
+    title: "Selected work.",
+    sub: "Five things I've built, one scene each. Every one has a full case study.",
+    chapter: "Read the case study",
+    cut: "Cut",
+    visit: "Visit the site",
+    source: "View the source",
+    part: "My part",
+    team: "Team",
+  },
+  security: {
+    title: "How I defend what I build.",
+    sub: "Four attacks, each a loaded brush. Every guard I built soaks up some of the ink, and it runs dry before it reaches what it's after.",
+    attack: "The attack",
+    counter: "What stops it",
+    result: "The result",
+    held: "Held",
+    round: "Attack",
+    guard: "Guard",
+    guards: "Guards",
+    after: "What it's after",
+    of: "of",
+    proof: "See it in",
+    experience: "See it in Experience",
+    /** The attack each practice answers, keyed by its proof project (or "hardening"). Scenarios, not incidents. */
+    attacks: {
+      portfolio: "Someone has the admin password and goes straight for the panel.",
+      hush: "The database leaks, and someone goes looking for phone numbers.",
+      saathifly: "A forged request tries to write to the waitlist directly.",
+      hardening: "A competition image boots with weak accounts and open services.",
+      default: "Someone tries the obvious way in.",
+    } as Record<string, string>,
+  },
+  surface: {
+    title: "Attack surface.",
+    sub: "Everything I've shipped on, by layer, with me at the centre. Pick a file to trace its surface.",
+  },
+  experience: {
+    title: "Where I've worked and studied.",
+    sub: "Open any name for the detail.",
+    detail: "Detail",
+    close: "Close",
+    kinds: { work: "Work", research: "Research", education: "Education", activity: "Activity", credential: "Credential" } as Record<string, string>,
+  },
+  contact: {
+    fallback: "Let's talk.",
+    marquee: "Let's talk",
+    stamp: "Copied",
+    email: "Email",
+    copy: "Copy address",
+    copied: "Address copied.",
+    copyFailed: "Couldn't copy. The address is",
+    write: "Write a message",
+    formTitle: "Write a message.",
+    formBody: "Fill this in and your mail app opens with the message written. Nothing is sent from this site.",
+    reasons: ["An internship", "A full-time role", "A project", "Something else"],
+    send: "Write the email",
+    save: "Save contact card",
+    saved: "Contact card saved.",
+  },
+  footer: { specs: "Tech specs", contact: "Write to me", resume: "Résumé", email: "Email" },
+  chapter: {
+    back: "All work",
+    problem: "The problem",
+    how: "How it works",
+    numbers: "By the numbers",
+    counter: "How it's protected",
+    credits: "Credits",
+    stack: "Stack",
+    panels: "From the build",
+    after: "What I learned",
+    next: "Next project",
+    visit: "Visit the site",
+    source: "View the source",
+  },
+  lost: { title: "Page not found.", body: "Nothing lives at this address.", back: "Back to the start" },
+} as const;
+
+/** "01" style index. */
+export const pad2 = (n: number) => String(n).padStart(2, "0");

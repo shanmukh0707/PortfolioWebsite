@@ -1,0 +1,140 @@
+/*
+ * SpatialSurge's headset UI, rebuilt for screenshots (scripts/capture-screens.mjs).
+ * Values come from the app's Jetpack Compose source: ui/theme/Theme.kt (colours, type scale) and
+ * ui/PanelScaffold.kt, ui/HolographicPanels.kt, panels/*.kt (layout, copy).
+ */
+:root {
+  --cyan: #aab8c8;
+  --green: #8899aa;
+  --amber: #c4a882;
+  --danger: #cf6679;
+  --void: rgba(10, 14, 20, 0.9);
+  --panel: rgba(14, 18, 25, 0.63);
+  --panel-strong: rgba(19, 26, 36, 0.75);
+  --panel-raised: rgba(26, 35, 50, 0.54);
+  --text: #e8ecf0;
+  --muted: #6b7a8a;
+  --line: rgba(85, 102, 119, 0.27);
+  --sans: Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "Roboto Mono", Menlo, monospace;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html,
+body {
+  background: transparent;
+  color: var(--text);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* HoloBackdrop: radial glow, a faint grid, two soft orbs. */
+.backdrop {
+  position: relative;
+  width: 1280px;
+  height: 828px;
+  overflow: hidden;
+  background: radial-gradient(1700px circle at 50% 50%, rgba(170, 184, 200, 0.16), rgba(26, 35, 50, 0.12) 40%, transparent 75%), #0a0e14;
+}
+.backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(170, 184, 200, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(136, 153, 170, 0.03) 1px, transparent 1px);
+  background-size: 83px 83px;
+}
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(48px);
+}
+
+/* PanelScaffold: 30dp corners, vertical gradient glass, 1dp cyan border, outer glow strokes. */
+.panel {
+  position: relative;
+  border-radius: 30px;
+  padding: 18px;
+  background: linear-gradient(to bottom, rgba(14, 18, 25, 0.7), rgba(19, 26, 36, 0.84), rgba(10, 14, 20, 0.74));
+  border: 1px solid rgba(170, 184, 200, 0.48);
+  box-shadow:
+    0 0 0 5px rgba(170, 184, 200, 0.1),
+    inset 0 0 0 7px rgba(136, 153, 170, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+.subtitle {
+  margin-top: 4px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.9px;
+  color: var(--muted);
+}
+.divider {
+  height: 1px;
+  background: linear-gradient(to right, rgba(170, 184, 200, 0.92), rgba(136, 153, 170, 0.42), transparent);
+}
+.section {
+  border-radius: 22px;
+  padding: 14px;
+  background: linear-gradient(to bottom, rgba(26, 35, 50, 0.23), rgba(14, 18, 25, 0.15));
+  border: 1px solid rgba(170, 184, 200, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.body-l {
+  font-size: 15px;
+  line-height: 22px;
+}
+.body-m {
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--muted);
+}
+.label {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.9px;
+}
+.label-s {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1.1px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1.1px;
+  white-space: nowrap;
+}
+.pill i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: block;
+}

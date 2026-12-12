@@ -1,0 +1,411 @@
+{
+ "schemaVersion": 2,
+ "generatedAt": "2026-11-06T02:50:57+00:00",
+ "title": "Design System: Shanmukh Chavvakula Portfolio",
+ "extensions": {
+  "colorMeta": {
+   "ink": {
+    "role": "neutral",
+    "displayName": "Ink",
+    "canonical": "#000000",
+    "tonalRamp": [
+     "#262626",
+     "#424242",
+     "#5e5e5e",
+     "#7a7a7a",
+     "#999999",
+     "#b5b5b5",
+     "#d4d4d4",
+     "#f2f2f2"
+    ]
+   },
+   "ink-panel": {
+    "role": "neutral",
+    "displayName": "Ink Panel",
+    "canonical": "#0a0a0b",
+    "tonalRamp": [
+     "#252527",
+     "#404045",
+     "#5b5b62",
+     "#757580",
+     "#95959d",
+     "#b2b2b8",
+     "#d2d2d5",
+     "#f2f2f3"
+    ]
+   },
+   "ink-raised": {
+    "role": "neutral",
+    "displayName": "Ink Raised",
+    "canonical": "#141416",
+    "tonalRamp": [
+     "#252527",
+     "#404045",
+     "#5b5b62",
+     "#757580",
+     "#95959d",
+     "#b2b2b8",
+     "#d2d2d5",
+     "#f2f2f3"
+    ]
+   },
+   "bone": {
+    "role": "neutral",
+    "displayName": "Bone",
+    "canonical": "#f5f5f7",
+    "tonalRamp": [
+     "#242429",
+     "#3d3d48",
+     "#565667",
+     "#6d6d88",
+     "#8f8fa3",
+     "#afafbb",
+     "#d1d1d7",
+     "#f2f2f3"
+    ]
+   },
+   "bone-2": {
+    "role": "neutral",
+    "displayName": "Bone 2",
+    "canonical": "#c7c7cc",
+    "tonalRamp": [
+     "#252527",
+     "#404045",
+     "#5b5b62",
+     "#757580",
+     "#95959d",
+     "#b2b2b8",
+     "#d2d2d5",
+     "#f2f2f3"
+    ]
+   },
+   "bone-3": {
+    "role": "neutral",
+    "displayName": "Bone 3",
+    "canonical": "#98989d",
+    "tonalRamp": [
+     "#262627",
+     "#414143",
+     "#5c5c60",
+     "#77777d",
+     "#97979b",
+     "#b4b4b6",
+     "#d3d3d4",
+     "#f2f2f2"
+    ]
+   },
+   "night-city-yellow": {
+    "role": "primary",
+    "displayName": "Night City Yellow",
+    "canonical": "#fcee0a",
+    "tonalRamp": [
+     "#3c3911",
+     "#706b14",
+     "#aca311",
+     "#efe106",
+     "#f1e641",
+     "#ebe57f",
+     "#edeaba",
+     "#f8f7ed"
+    ]
+   },
+   "edge-cyan": {
+    "role": "secondary",
+    "displayName": "Edge Cyan",
+    "canonical": "#00f0ff",
+    "tonalRamp": [
+     "#103a3c",
+     "#136c72",
+     "#0fa5ae",
+     "#03e4f2",
+     "#3fe8f3",
+     "#7ee6ec",
+     "#b9ebee",
+     "#ecf7f8"
+    ]
+   },
+   "impact-red": {
+    "role": "tertiary",
+    "displayName": "Impact Red",
+    "canonical": "#ff003c",
+    "tonalRamp": [
+     "#3c101b",
+     "#721329",
+     "#ae0f34",
+     "#f2033b",
+     "#f33f69",
+     "#ec7e98",
+     "#eeb9c6",
+     "#f8ecef"
+    ]
+   },
+   "manga-paper": {
+    "role": "neutral",
+    "displayName": "Manga Paper",
+    "canonical": "#f2efe6",
+    "tonalRamp": [
+     "#2d2a1f",
+     "#514a33",
+     "#776b45",
+     "#a08d55",
+     "#b5a77d",
+     "#c7bea4",
+     "#dcd8cb",
+     "#f4f3f0"
+    ]
+   },
+   "paper-panel": {
+    "role": "neutral",
+    "displayName": "Paper Panel",
+    "canonical": "#faf8f2",
+    "tonalRamp": [
+     "#302b1c",
+     "#574d2d",
+     "#82703b",
+     "#af9545",
+     "#c1ad71",
+     "#cec19c",
+     "#dfd9c8",
+     "#f5f4f0"
+    ]
+   },
+   "paper-ink": {
+    "role": "neutral",
+    "displayName": "Paper Ink",
+    "canonical": "#0b0b0b",
+    "tonalRamp": [
+     "#262626",
+     "#424242",
+     "#5e5e5e",
+     "#7a7a7a",
+     "#999999",
+     "#b5b5b5",
+     "#d4d4d4",
+     "#f2f2f2"
+    ]
+   },
+   "paper-cyan": {
+    "role": "secondary",
+    "displayName": "Paper Cyan",
+    "canonical": "#00727b",
+    "tonalRamp": [
+     "#10393c",
+     "#136b72",
+     "#0fa2ae",
+     "#03e0f2",
+     "#3fe6f3",
+     "#7ee4ec",
+     "#b9eaee",
+     "#ecf7f8"
+    ]
+   },
+   "paper-red": {
+    "role": "tertiary",
+    "displayName": "Paper Red",
+    "canonical": "#c8002c",
+    "tonalRamp": [
+     "#3c101a",
+     "#721328",
+     "#ae0f32",
+     "#f20338",
+     "#f33f67",
+     "#ec7e96",
+     "#eeb9c5",
+     "#f8ecef"
+    ]
+   },
+   "card-text-box": {
+    "role": "neutral",
+    "displayName": "Card Text Box",
+    "canonical": "#f2efe6",
+    "tonalRamp": [
+     "#2d2a1f",
+     "#514a33",
+     "#776b45",
+     "#a08d55",
+     "#b5a77d",
+     "#c7bea4",
+     "#dcd8cb",
+     "#f4f3f0"
+    ]
+   }
+  },
+  "typographyMeta": {
+   "display": {
+    "displayName": "Display",
+    "purpose": "Section titles (last word lit), the name as a title logo, SFX kana, the poster."
+   },
+   "headline": {
+    "displayName": "Headline",
+    "purpose": "Round names, deck and volume titles, chapter section heads."
+   },
+   "body": {
+    "displayName": "Body",
+    "purpose": "Every sentence: paragraphs, narration, details."
+   },
+   "label": {
+    "displayName": "Label",
+    "purpose": "HUD captions, buttons, panel headings, card type lines and set codes."
+   }
+  },
+  "shadows": [
+   {
+    "name": "printed-card",
+    "value": "0 1.2em 2.4em -1em rgb(0 0 0 / 0.7)",
+    "purpose": "Trading cards, sized in card ems."
+   },
+   {
+    "name": "pinned-paper",
+    "value": "0 34px 60px -22px rgb(0 0 0 / 0.65), 0 10px 22px rgb(0 0 0 / 0.3)",
+    "purpose": "The wanted poster."
+   },
+   {
+    "name": "hardware",
+    "value": "0 0 0 1px rgb(255 255 255 / 0.14), 0 12px 32px rgb(0 0 0 / 0.38)",
+    "purpose": "The Dynamic Island and the scroll gauge."
+   }
+  ],
+  "motion": [
+   {
+    "name": "ease-out",
+    "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "purpose": "Wipes, entrances, card develop, the summon flight."
+   },
+   {
+    "name": "ease-in-out",
+    "value": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "purpose": "On-screen movement: slash transition blades, the summon spin."
+   },
+   {
+    "name": "spring",
+    "value": "linear(0, 0.016, 0.059, 0.122, 0.196, 0.278, 0.363, 0.448, 0.53, 0.606, 0.677, 0.741, 0.798, 0.848, 0.89, 0.926, 0.956, 0.98, 0.998, 1.013, 1.023, 1.031, 1.035, 1.038, 1.038, 1.038, 1.036, 1.034, 1.031, 1.028, 1.024, 1.021, 1.018, 1.015, 1.012, 1.01, 1.008, 1.006, 1.004, 1.003, 1)",
+    "purpose": "Apple chrome: the island opening (640ms)."
+   },
+   {
+    "name": "glitch",
+    "value": "steps(1, end) per keyframe, 460ms",
+    "purpose": "Titles and HUD entering: slice offsets with an RGB split, settling clean."
+   },
+   {
+    "name": "boil",
+    "value": "12fps",
+    "purpose": "Concentration lines shiver like hand-inked lines; off under reduced motion."
+   }
+  ],
+  "breakpoints": [
+   {
+    "name": "phone",
+    "value": "640px"
+   },
+   {
+    "name": "tablet",
+    "value": "900px"
+   },
+   {
+    "name": "shelf",
+    "value": "1100px"
+   }
+  ]
+ },
+ "components": [
+  {
+   "name": "Primary Button",
+   "kind": "button",
+   "refersTo": "button-primary",
+   "description": "The one main action per section: a chamfered Night City block that throws a cyan glitch ghost on hover.",
+   "html": "<a class=\"ds-btn\" href=\"#\"><span class=\"ds-btn-face\">See the work</span></a>",
+   "css": ".ds-btn{position:relative;display:inline-flex;min-height:52px;isolation:isolate;text-decoration:none;transition:transform 140ms cubic-bezier(.23,1,.32,1)}.ds-btn::before{content:\"\";position:absolute;inset:0;z-index:-1;background:#00f0ff;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));opacity:0;transition:transform 120ms steps(2,end),opacity 120ms steps(2,end)}.ds-btn-face{display:inline-flex;align-items:center;padding:0 24px;background:#fcee0a;color:#000;font:700 14px/1 'Chakra Petch',sans-serif;letter-spacing:.16em;text-transform:uppercase;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}.ds-btn:hover::before{opacity:1;transform:translate(5px,5px)}.ds-btn:hover .ds-btn-face{background:#f5f5f7}.ds-btn:focus-visible{outline:2px solid #00f0ff;outline-offset:3px}.ds-btn:active{transform:scale(.97)}"
+  },
+  {
+   "name": "Glass Button",
+   "kind": "button",
+   "refersTo": "button-glass",
+   "description": "Apple's voice for secondary actions: a translucent pill.",
+   "html": "<a class=\"ds-glass\" href=\"#\">Résumé</a>",
+   "css": ".ds-glass{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(18,18,20,.56);backdrop-filter:blur(18px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);color:#f5f5f7;font:500 16px/1 'Inter Variable',sans-serif;text-decoration:none;transition:transform 140ms cubic-bezier(.23,1,.32,1),background-color 180ms ease}.ds-glass:hover{background:rgba(60,60,64,.6)}.ds-glass:focus-visible{outline:2px solid #00f0ff;outline-offset:3px}"
+  },
+  {
+   "name": "Ink Panel",
+   "kind": "card",
+   "refersTo": "panel",
+   "description": "The layout unit: a square panel with a 2px ink border and screentone shading.",
+   "html": "<div class=\"ds-panel\"><p class=\"ds-narr\">Cybersecurity student at Kennesaw State.</p></div>",
+   "css": ".ds-panel{padding:24px;border:2px solid #f5f5f7;background-color:#0a0a0b;background-image:radial-gradient(rgba(245,245,247,.2) 30%,transparent 33%),radial-gradient(rgba(245,245,247,.2) 30%,transparent 33%);background-size:7px 7px;background-position:0 0,3.5px 3.5px}.ds-narr{display:inline-block;margin:0;padding:.55em .75em;background:#000;border:2px solid #f5f5f7;color:#f5f5f7;font:500 18px/1.35 'Inter Variable',sans-serif}"
+  },
+  {
+   "name": "Dynamic Island",
+   "kind": "nav",
+   "refersTo": "island",
+   "description": "Navigation as a black pill naming the chapter you're reading; opens into the sea chart.",
+   "html": "<div class=\"ds-island\"><span class=\"ds-kanji\">第2話</span><span class=\"ds-label\">Deck</span><button class=\"ds-compass\" aria-label=\"Open the map\"><svg viewBox=\"0 0 20 20\" width=\"18\" height=\"18\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"7.25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M12.9 7.1 11 11l-3.9 1.9L9 9Z\" fill=\"currentColor\"/></svg></button></div>",
+   "css": ".ds-island{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 6px 0 18px;border-radius:22px;background:#000;color:#f5f5f7;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 12px 32px rgba(0,0,0,.38)}.ds-kanji{font:400 13px/1 'Dela Gothic One',sans-serif;color:#fcee0a}.ds-label{font:600 13px/1 'Chakra Petch',sans-serif;letter-spacing:.14em;text-transform:uppercase}.ds-compass{width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:#f5f5f7}.ds-compass:hover{background:rgba(255,255,255,.1)}.ds-compass:focus-visible{outline:2px solid #00f0ff;outline-offset:3px}"
+  },
+  {
+   "name": "Field Input",
+   "kind": "input",
+   "refersTo": "input",
+   "description": "Square ink well; the border turns cyan on focus.",
+   "html": "<label class=\"ds-field\"><span>Your name</span><input placeholder=\"Ada Lovelace\"></label>",
+   "css": ".ds-field{display:grid;gap:8px}.ds-field span{font:600 12px/1 'Chakra Petch',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#c7c7cc}.ds-field input{min-height:50px;padding:12px 14px;border:2px solid rgba(245,245,247,.2);border-radius:0;background:#000;color:#f5f5f7;font:400 16px/1.4 'Inter Variable',sans-serif;caret-color:#fcee0a}.ds-field input:focus-visible{outline:none;border-color:#00f0ff}"
+  },
+  {
+   "name": "Hit Panel",
+   "kind": "custom",
+   "description": "A round's attack: a red slanted panel with speed streaks and kana SFX.",
+   "html": "<div class=\"ds-hit\"><span class=\"ds-cap\">The hit</span><p>Someone has the admin password and goes straight for the panel.</p></div>",
+   "css": ".ds-hit{padding:24px 56px 30px 24px;background:#ff003c;color:#fff;clip-path:polygon(0 0,calc(100% - 34px) 0,100% 100%,0 100%)}.ds-cap{display:block;margin-bottom:14px;font:700 12px/1 'Chakra Petch',sans-serif;letter-spacing:.24em;text-transform:uppercase}.ds-hit p{margin:0;max-width:22ch;font:400 22px/1.22 'Dela Gothic One',sans-serif}"
+  }
+ ],
+ "narrative": {
+  "northStar": "The Shōnen Keynote",
+  "overview": "A shōnen manga drawn with Apple's craft and cut like cyberpunk. Apple builds the frame: reading type, glass controls, the Dynamic Island, spring motion on chrome, one idea per screen. Manga draws the content: ink-bordered panels in place of a bento grid, screentone instead of shadow, concentration lines, sound effects lettered in kana. Cyberpunk moves it: hard clip-path wipes, diagonal slashes, glitch slices with an RGB split, stepped timing, labels that decode. Night City colour lights it, used as a printer uses a spot colour.",
+  "keyCharacteristics": [
+   "Ink panels with gutters, where the network field shows through, as the layout grid.",
+   "Black ink ground with bone type; manga paper in the light theme.",
+   "One spot colour per surface (yellow), with cyan and red reserved for focus and impact.",
+   "Dela Gothic One for anything shouted, Inter for anything read, Chakra Petch for HUD.",
+   "Sharp, short motion that settles: no loops on body copy, never more than one flash."
+  ],
+  "rules": [
+   {
+    "name": "The Spot Colour Rule",
+    "body": "Yellow is the one colour a surface owns. Cyan and red appear only to say something: focus, a link, an impact, a credential. They are never fill for its own sake.",
+    "section": "colors"
+   },
+   {
+    "name": "The Printed Object Rule",
+    "body": "Cards, the island and the poster keep their own colours in both themes, because they are objects on the page, not the page.",
+    "section": "colors"
+   },
+   {
+    "name": "The Shout and Speak Rule",
+    "body": "Display type is for the few words a reader should feel; anything longer than a sentence is set in Inter.",
+    "section": "typography"
+   },
+   {
+    "name": "The No Eyebrow Rule",
+    "body": "Labels caption panels and values; they never sit above a heading to introduce it. Chapter numbers live in the island and as corner stamps.",
+    "section": "typography"
+   },
+   {
+    "name": "The Tone Not Shadow Rule",
+    "body": "A panel that needs weight gets screentone, never a shadow.",
+    "section": "elevation"
+   }
+  ],
+  "dos": [
+   "Do set every section as panels with 2px ink borders and 8–14px gutters.",
+   "Do keep yellow (#fcee0a) as the single spot colour; add cyan or red only for focus, links or impact.",
+   "Do end every animation on clean text within 400ms; use stepped timing for glitches and --ease-out (cubic-bezier(0.23, 1, 0.32, 1)) for wipes.",
+   "Do give every effect a reduced-motion path that keeps the content and drops the movement.",
+   "Do keep the island, cards and poster in their own colours in both themes."
+  ],
+  "donts": [
+   "Don't put a label or kicker above a heading.",
+   "Don't use a shadow where screentone would do.",
+   "Don't use characters, logos or series names from the anime that inspired the mechanics.",
+   "Don't loop motion on body copy or flash the screen more than once.",
+   "Don't use unicode glyphs or emoji as icons; draw them as SVG in one stroke weight."
+  ]
+ }
+}

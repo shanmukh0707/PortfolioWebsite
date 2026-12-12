@@ -1,0 +1,64 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies (at any depth: scripts/render has its own)
+node_modules/
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files: never commit; secrets live in the macOS Keychain (docs/SECRETS.md)
+.env*
+.dev.vars*
+
+# python virtualenvs: plaintext, and gitleaks' default rules skip their lib/ folders
+.venv/
+venv/
+
+# cloudflare (opennext + wrangler build output and local state)
+.open-next/
+.wrangler/
+
+# vercel
+.vercel
+
+# gitleaks reports can quote the secrets they find
+gitleaks-report*
+
+# content backups include unpublished rows; the repo is public
+supabase/backups/
+
+# the old Forge reference (screenshots and recordings of a third-party site) and downloaded render assets stay local
+docs/forge-fidelity/*
+!docs/forge-fidelity/security-baseline.json
+scripts/render/.cache/
+scripts/render/.out/
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+!.env.example
